@@ -321,6 +321,19 @@
         $(boxId).appendChild(b);
       });
     }
+    // Gemini API 키 (이 브라우저에만 저장)
+    const AK = 'wordsnap-gemini-key';
+    function akSync() {
+      let k = ''; try { k = localStorage.getItem(AK) || ''; } catch (e) {}
+      $('apiKeyInput').value = k;
+      $('apiKeyStatus').textContent = k ? '저장됨 (이 기기에만 보관)' : '키가 없습니다. 입력 후 저장하세요.';
+    }
+    $('apiKeySave').addEventListener('click', () => {
+      const k = $('apiKeyInput').value.trim();
+      try { k ? localStorage.setItem(AK, k) : localStorage.removeItem(AK); } catch (e) { $('apiKeyStatus').textContent = '저장 실패'; return; }
+      akSync();
+    });
+    $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 앱 설치
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('installSetting').hidden = true;
     $('installBtn').addEventListener('click', async () => {
