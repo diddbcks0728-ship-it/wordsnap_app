@@ -234,6 +234,16 @@
   :root[data-theme="dark"] #startGrammarModuleBtn .module-icon { background:linear-gradient(145deg,#df83d4,#92409f); }
   :root[data-theme="dark"] #startStatsModuleBtn .module-icon { background:linear-gradient(145deg,#69bdf5,#3266c4); }
 
+  .date-words { max-height:260px; overflow:auto; margin-bottom:14px; }
+  .date-word { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+  .date-word b { display:block; font-size:calc(14px * var(--fs)); }
+  .date-word small { display:block; color:var(--muted); font-size:calc(12px * var(--fs)); }
+  .date-word .delete-btn { flex-shrink:0; }
+
+  /* 캘린더 복습 버튼: 같은 크기 */
+  #selectedDatePanel > .row, #pSelectedDatePanel > .row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+  #selectedDatePanel > .row .btn, #pSelectedDatePanel > .row .btn { width:100%; min-height:56px; padding:10px 8px; }
+
   /* ===== 설정 ===== */
   :root { --fs:1; --font:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif; }
   body { font-family:var(--font); font-size:calc(16px * var(--fs)); }
@@ -246,7 +256,6 @@
   .settings { width:min(420px,calc(100% - 24px)); max-height:85vh; overflow:auto; color:var(--ink); padding:20px; border:1px solid rgba(255,255,255,.85); border-radius:34px; background:rgba(250,249,255,.94); box-shadow:0 24px 60px rgba(20,10,70,.3); }
   .settings::backdrop { background:rgba(25,18,60,.3); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
   :root[data-theme="dark"] .settings { background:rgba(29,26,48,.96); border-color:rgba(255,255,255,.16); }
-  .settings input[type=password] { width:100%; box-sizing:border-box; margin:8px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(120,110,200,.35); background:transparent; color:inherit; font:inherit; }
   .settings input[type=password] { width:100%; box-sizing:border-box; margin:8px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(120,110,200,.35); background:transparent; color:inherit; font:inherit; }
   .settings-head { display:flex; justify-content:space-between; align-items:center; }
   .settings-head h2 { margin:0; font-size:calc(19px * var(--fs)); }
@@ -390,6 +399,15 @@
       <div class="options" id="fontOptions"></div>
     </div>
     <div class="setting">
+      <span class="setting-title">기록 백업</span>
+      <div class="row">
+        <button type="button" class="btn primary" id="exportBtn">백업 저장</button>
+        <label class="btn secondary" for="importInput">불러오기</label>
+        <input type="file" class="file-input" id="importInput" accept=".json,application/json">
+      </div>
+      <p class="status" id="backupStatus" aria-live="polite">단어·본문·학습 기록을 파일로 보관해요.</p>
+    </div>
+    <div class="setting">
       <span class="setting-title">Gemini API 키</span>
       <input type="password" id="apiKeyInput" autocomplete="off" spellcheck="false" placeholder="API 키 붙여넣기">
       <div class="options"><button type="button" id="apiKeySave">저장</button><button type="button" id="apiKeyClear">삭제</button></div>
@@ -469,6 +487,7 @@
           <span id="listCount" class="list-meta">0개</span>
         </div>
         <div id="wordList" class="word-list"></div>
+        <p id="saveState" class="status" aria-live="polite">입력한 단어는 자동으로 저장됩니다.</p>
         <div class="row" style="margin-top:13px">
           <button id="addWordBtn" class="btn secondary">＋ 단어 추가</button>
           <button id="clearWordsBtn" class="btn secondary">목록 비우기</button>
@@ -492,6 +511,7 @@
       <div class="panel hidden-section" id="selectedDatePanel">
         <h3 id="selectedDateTitle" style="margin: 0 0 10px; font-size:calc(16px * var(--fs));">2026-10-29 학습 내역</h3>
         <p id="selectedDateInfo" style="font-size:calc(13px * var(--fs));color:var(--muted);margin:0 0 14px;">등록된 단어: 0개</p>
+        <div id="dateWords" class="date-words"></div>
         <div class="row">
           <button class="btn primary" id="startDailyTestBtn">해당 날짜 단어 복습</button>
           <button class="btn secondary" id="startCumulativeTestBtn">선택 날짜까지 누적 복습</button>
@@ -605,7 +625,7 @@
       <div class="calendar-grid" id="stampGrid"></div>
       <p id="stampSummary" style="font-size:calc(13px * var(--fs));color:var(--muted);text-align:center;margin:14px 0 0;"></p>
     </div>
-    <p style="font-size:calc(12px * var(--fs));color:var(--muted);padding:0 4px;">퀴즈에서 카드를 한 장이라도 답하면 그날 스탬프가 찍혀요. "외웠어요"를 누른 항목을 세고, 본문은 모든 문장을 외우면 1개예요. "다시 보기"를 누르거나 삭제한 항목은 빠져요.</p>
+    <p style="font-size:calc(12px * var(--fs));color:var(--muted);padding:0 4px;">퀴즈에서 카드를 한 장이라도 답하면 그날 스탬프가 찍혀요. "외웠어요"를 누른 항목을 세고, 본문은 모든 문장을 외우면 1개예요. "다시 보기"를 누르거나 완전히 삭제한 항목은 빠져요.</p>
   </section>
 
   <!-- 3. 플래시카드 암기/테스트 화면 -->
@@ -657,7 +677,6 @@
   let currentUserId = null;
   let saveTimer = null;
 
-  // 주의: 이 파일을 볼 수 있는 사람은 누구나 키도 볼 수 있습니다.
   const API_KEY_STORE = 'wordsnap-gemini-key';
   function getApiKey() {
     let k = '';
@@ -694,7 +713,7 @@
     return (Array.isArray(list) ? list : []).filter(w => w && !w.type).map((w, i) => ({
       id: w.id || ('w_' + Date.now() + '_' + i),
       english: w.english || '', meaning: w.meaning || '',
-      pos: w.pos || '', date: w.date || getTodayStr()
+      pos: w.pos || '', date: w.date || getTodayStr(), removed: !!w.removed
     }));
   }
 
@@ -725,8 +744,12 @@
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify({ words, passages, stats }));
       $('saveWarning').classList.add('hidden-section');
+      $('saveState').classList.remove('error');
+      $('saveState').textContent = '✓ 이 기기에 저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       $('saveWarning').classList.remove('hidden-section');
+      $('saveState').classList.add('error');
+      $('saveState').textContent = '저장하지 못했어요.';
     }
   }
 
@@ -862,12 +885,13 @@
   /* 단어 관리 */
   function renderWords() {
     const box = $('wordList');
-    $('listCount').textContent = words.length + '개';
-    if(!words.length) {
+    const listed = words.filter(w => !w.removed);
+    $('listCount').textContent = listed.length + '개';
+    if(!listed.length) {
       box.innerHTML = '<div class="empty">목록이 비어있습니다.<br>사진에서 단어를 추출하거나 직접 추가해 주세요.</div>';
       return;
     }
-    box.innerHTML = words.map((w, i) => `
+    box.innerHTML = listed.map((w, i) => `
       <div class="word-row" data-id="${escapeHtml(w.id)}">
         <span class="word-n">${i+1}</span>
         <input class="word-input english-input" placeholder="단어" value="${escapeHtml(w.english)}">
@@ -892,11 +916,18 @@
       row.querySelector('.meaning-input').addEventListener('input', e => updateWord(id, 'meaning', e.target.value));
       row.querySelector('.pos-select').addEventListener('change', e => updateWord(id, 'pos', e.target.value));
       row.querySelector('.delete-btn').addEventListener('click', () => {
-        words = words.filter(w => w.id !== id);
-        saveData();
-        renderWords();
+        removeFromList(words.filter(w => w.id === id));
       });
     });
+  }
+
+  // 목록에서만 숨기고 캘린더 기록은 남김 (내용이 없는 빈 칸은 바로 삭제)
+  function removeFromList(targets) {
+    targets.forEach(w => { w.removed = true; });
+    words = words.filter(w => !w.removed || w.english.trim());
+    saveData();
+    renderWords();
+    vocabCal.refresh();
   }
 
   function updateWord(id, field, value) {
@@ -1026,9 +1057,8 @@
   });
 
   $('clearWordsBtn').addEventListener('click', () => {
-    if(words.length && confirm('목록을 전체 삭제하시겠습니까?\n캘린더의 단어 기록도 함께 삭제됩니다.')) {
-      words = []; saveData(); renderWords();
-    }
+    const listed = words.filter(w => !w.removed);
+    if(listed.length && confirm('목록을 비우시겠습니까?\n캘린더 기록은 남아 있습니다.')) removeFromList(listed);
   });
 
   /* 캘린더 (두 모듈 공용) */
@@ -1066,7 +1096,22 @@
     showDate: date => {
       $('selectedDatePanel').classList.remove('hidden-section');
       $('selectedDateTitle').textContent = `${date} 학습 내역`;
-      $('selectedDateInfo').textContent = `등록된 단어: ${words.filter(w => w.date === date).length}개`;
+      const list = words.filter(w => w.date === date);
+      $('selectedDateInfo').textContent = `등록된 단어: ${list.length}개`;
+      const box = $('dateWords');
+      box.innerHTML = '';
+      list.forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'date-word';
+        row.innerHTML = `<div><b>${escapeHtml(w.english || '(빈 단어)')}</b><small>${escapeHtml(w.meaning)}</small></div>
+          <button type="button" class="delete-btn" aria-label="캘린더에서 완전 삭제">×</button>`;
+        row.querySelector('button').addEventListener('click', () => {
+          if (!confirm(`'${w.english}' 단어를 캘린더에서도 완전히 삭제할까요?`)) return;
+          words = words.filter(x => x.id !== w.id);
+          saveData(); renderWords(); vocabCal.refresh();
+        });
+        box.appendChild(row);
+      });
     }
   });
 
@@ -1129,7 +1174,7 @@
     saveData();
   }
 
-  $('startBtn').addEventListener('click', () => startVocabTest(words.filter(w => w.english.trim() && w.meaning.trim())));
+  $('startBtn').addEventListener('click', () => startVocabTest(words.filter(w => !w.removed && w.english.trim() && w.meaning.trim())));
   $('startDailyTestBtn').addEventListener('click', () => startVocabTest(words.filter(w => w.date === vocabCal.selected && w.english.trim())));
   $('startCumulativeTestBtn').addEventListener('click', () => startVocabTest(words.filter(w => w.date <= vocabCal.selected && w.english.trim())));
   $('pStartDailyBtn').addEventListener('click', () => startPassageTest(passagesOn(passageCal.selected)));
@@ -1488,6 +1533,36 @@
   $('startStatsModuleBtn').addEventListener('click', () => { stampMonth = new Date(); stampMonth.setDate(1); renderStats(); showView('statsModuleView'); });
   $('sPrevMonthBtn').addEventListener('click', () => { stampMonth.setMonth(stampMonth.getMonth() - 1); renderStats(); });
   $('sNextMonthBtn').addEventListener('click', () => { stampMonth.setMonth(stampMonth.getMonth() + 1); renderStats(); });
+
+  /* ===== 백업 / 불러오기 ===== */
+  $('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ app: 'wordsnap', words, passages, stats })], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `wordsnap-backup-${getTodayStr()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    $('backupStatus').textContent = '다운로드 폴더에 백업 파일이 생겼는지 확인하세요.';
+  });
+
+  $('importInput').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (data.app !== 'wordsnap' || !Array.isArray(data.words)) throw new Error('format');
+      if (!confirm('현재 기록을 백업 파일의 내용으로 바꿀까요?')) return;
+      words = normalizeWords(data.words);
+      passages = normalizePassages(data.passages);
+      stats = normalizeStats(data.stats);
+      closePassage();
+      saveData(); refreshAll();
+      $('backupStatus').textContent = `불러왔어요. 단어 ${words.length}개, 본문 ${passages.length}개`;
+    } catch (err) {
+      $('backupStatus').textContent = '이 앱의 백업 파일이 아니에요.';
+    }
+  });
 
   loadData();
 })();
