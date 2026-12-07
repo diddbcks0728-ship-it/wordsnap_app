@@ -976,6 +976,26 @@
     $('extractBtn').textContent = files.length + '장의 사진에서 단어 추출';
   });
 
+  async function callGemini(body) {
+    const res = await fetch(GEMINI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.error('Gemini API Error:', res.status, errText);
+      let detail = '';
+      try { detail = JSON.parse(errText)?.error?.message || ''; } catch (e) {}
+      const hint = res.status === 429 ? '사용량 한도를 넘었어요. 잠시 후 다시 시도하세요.'
+        : [400, 401, 403].includes(res.status) ? 'API 키 또는 요청 설정을 확인하세요.'
+        : res.status === 404 ? '모델 또는 요청 주소를 확인하세요.'
+        : '잠시 후 다시 시도하세요.';
+      throw new Error(`${hint} (${res.status}${detail ? ': ' + detail : ''})`);
+    }
+    return res.json();
+  }
+
   async function analyzeImage(file) {
     const imageData = await compressImage(file);
     const prompt = `단어장/교재 이미지입니다. 
@@ -984,21 +1004,11 @@
 예시: [{"english": "abandon", "meaning": "포기하다", "pos": "v"}]
 품사는 n, v, adj, adv, prep, phr, other 중 하나로 지정하세요.`;
 
-    const res = await fetch(GEMINI_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }, { inlineData: imageData }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 8192 }
-      })
+    const data = await callGemini({
+      contents: [{ parts: [{ text: prompt }, { inlineData: imageData }] }],
+      generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 8192 }
     });
-    if(!res.ok) {
-      const errText = await res.text().catch(() => '');
-      console.error('Gemini API Error:', res.status, errText);
-      throw new Error(`단어 추출 중 오류 발생 (${res.status})`);
-    }
-    const data = await res.json();
-    let text = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    let text = (data.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('') || '[]';
     
     // 마크다운 코드블록 제거
     text = text.replace(/```json/g, '').replace(/```/g, '').trim();
@@ -1352,34 +1362,24 @@
 3. 문제 번호, 단어 주석, 페이지 번호, 한국어 안내문은 제외하세요. 줄바꿈이나 사진 경계에서 끊긴 문장은 하나로 합치세요.
 4. title에는 본문 제목을 넣고, 제목이 없으면 내용을 나타내는 짧은 한국어 제목을 지으세요.
 5. 영어 본문이 보이지 않으면 sentences를 빈 배열로 반환하세요.`;
-    const res = await fetch(GEMINI_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }, ...images.map(inlineData => ({ inlineData }))] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: 'OBJECT',
-            properties: {
-              title: { type: 'STRING' },
-              sentences: { type: 'ARRAY', items: { type: 'OBJECT',
-                properties: { english: { type: 'STRING' }, korean: { type: 'STRING' } },
-                required: ['english', 'korean'] } }
-            },
-            required: ['title', 'sentences']
+    const data = await callGemini({
+      contents: [{ parts: [{ text: prompt }, ...images.map(inlineData => ({ inlineData }))] }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: 'OBJECT',
+          properties: {
+            title: { type: 'STRING' },
+            sentences: { type: 'ARRAY', items: { type: 'OBJECT',
+              properties: { english: { type: 'STRING' }, korean: { type: 'STRING' } },
+              required: ['english', 'korean'] } }
           },
-          temperature: 0.2, maxOutputTokens: 32768
-        }
-      })
+          required: ['title', 'sentences']
+        },
+        temperature: 0.2, maxOutputTokens: 32768
+      }
     });
-    if (!res.ok) {
-      console.error('Gemini API Error:', res.status, await res.text().catch(() => ''));
-      const hint = res.status === 429 ? '사용량 한도를 넘었어요. 잠시 후 다시 시도하세요.'
-        : [400, 401, 403].includes(res.status) ? 'API 키 또는 요청 설정을 확인하세요.' : '잠시 후 다시 시도하세요.';
-      throw new Error(`${hint} (${res.status})`);
-    }
-    const candidate = (await res.json()).candidates?.[0];
+    const candidate = data.candidates?.[0];
     if (candidate?.finishReason === 'MAX_TOKENS') throw new Error('본문이 너무 길어요. 사진을 나눠서 올려 주세요.');
     const text = (candidate?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('')
       .replace(/```json/g, '').replace(/```/g, '').trim();
