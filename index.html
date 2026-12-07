@@ -687,7 +687,7 @@
     }
     return k;
   }
-  const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
+  const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
   const STORE_KEY = 'vocab-memory-words-v2';   // 이전 버전 저장 키
   const STATE_KEY = 'wordsnap-state-v3';
   const $ = id => document.getElementById(id);
@@ -977,23 +977,36 @@
   });
 
   async function callGemini(body) {
-    const res = await fetch(GEMINI_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
-      body: JSON.stringify(body)
-    });
-    if (!res.ok) {
+    const apiKey = getApiKey();
+    let lastErr = null;
+    for (let i = 0; i < GEMINI_MODELS.length; i++) {
+      const model = GEMINI_MODELS[i];
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) return res.json();
+
       const errText = await res.text().catch(() => '');
-      console.error('Gemini API Error:', res.status, errText);
+      console.error(`Gemini API Error (${model}):`, res.status, errText);
       let detail = '';
       try { detail = JSON.parse(errText)?.error?.message || ''; } catch (e) {}
       const hint = res.status === 429 ? '사용량 한도를 넘었어요. 잠시 후 다시 시도하세요.'
         : [400, 401, 403].includes(res.status) ? 'API 키 또는 요청 설정을 확인하세요.'
+        : res.status === 503 ? 'Gemini 서버가 일시적으로 혼잡합니다. 잠시 후 다시 시도하세요.'
         : res.status === 404 ? '모델 또는 요청 주소를 확인하세요.'
         : '잠시 후 다시 시도하세요.';
-      throw new Error(`${hint} (${res.status}${detail ? ': ' + detail : ''})`);
+      lastErr = new Error(`${hint} (${res.status}${detail ? ': ' + detail : ''})`);
+
+      if ([404, 500, 503].includes(res.status) && i < GEMINI_MODELS.length - 1) {
+        await new Promise(r => setTimeout(r, 800));
+        continue;
+      }
+      throw lastErr;
     }
-    return res.json();
+    throw lastErr;
   }
 
   async function analyzeImage(file) {
