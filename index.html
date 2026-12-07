@@ -343,6 +343,49 @@
       akSync();
     });
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
+    // 패치 내역 (비밀번호 1129)
+    const PATCH_NOTES = [
+      ['v1.8', '패치 내역 보기(비밀번호 보호) 추가'],
+      ['v1.7', '본문 암기장 목록 삭제 시 캘린더 기록 유지 및 캘린더 완전 삭제 지원'],
+      ['v1.6', '학습 카드 이동 모션 제거 및 버튼 눌림 감각 개선'],
+      ['v1.5', '단어·본문 캘린더 복습·누적 복습·본문 퀴즈 이어하기 표시 적용'],
+      ['v1.4', '학습 진행 위치 자동 저장·이어하기 및 처음부터 버튼 추가'],
+      ['v1.3', '중첩 블러 제거 등 120fps 렌더링 최적화'],
+      ['v1.2', '설정창 Gemini API 키 발급 안내 문구 및 링크 추가'],
+      ['v1.1', '이미지 사전 압축·해상도 최적화·추론 지연 제거로 분석 속도 개선'],
+      ['v1.0', '버전 표기 도입 및 503 오류 시 대체 모델 자동 폴백 추가']
+    ];
+    const clDialog = $('changelogDialog');
+    function resetChangelog() {
+      $('clPinInput').value = '';
+      $('clPinError').textContent = '';
+      $('clPinError').classList.remove('error');
+      $('clLockBox').classList.remove('hidden-section');
+      $('clListBox').classList.add('hidden-section');
+    }
+    function unlockChangelog() {
+      if ($('clPinInput').value.trim() !== '1129') {
+        $('clPinError').textContent = '비밀번호가 올바르지 않습니다.';
+        $('clPinError').classList.add('error');
+        $('clPinInput').select();
+        return;
+      }
+      $('clPinError').textContent = '';
+      $('clPinError').classList.remove('error');
+      $('clLockBox').classList.add('hidden-section');
+      $('clListBox').classList.remove('hidden-section');
+      $('clList').innerHTML = PATCH_NOTES.map(([ver, desc]) =>
+        `<div class="date-word"><div><b>${ver}</b><small>${desc}</small></div></div>`
+      ).join('');
+    }
+    $('changelogOpenBtn').addEventListener('click', () => { resetChangelog(); clDialog.showModal(); $('clPinInput').focus(); });
+    $('clCloseBtn').addEventListener('click', () => clDialog.close());
+    $('clUnlockBtn').addEventListener('click', unlockChangelog);
+    $('clPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlockChangelog(); });
+    clDialog.addEventListener('click', e => {
+      const r = clDialog.getBoundingClientRect();
+      if (e.target === clDialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) clDialog.close();
+    });
     // 앱 설치
     if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('installSetting').hidden = true;
     $('installBtn').addEventListener('click', async () => {
@@ -419,7 +462,25 @@
       <button type="button" class="btn primary full" id="installBtn">홈 화면에 앱 설치</button>
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
-    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.7</p>
+    <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding-top:14px">
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.8</span>
+      <button type="button" class="nav-btn" id="changelogOpenBtn" style="padding:6px 12px;font-size:calc(12px * var(--fs))">패치 내역</button>
+    </div>
+  </dialog>
+  <dialog id="changelogDialog" class="settings" aria-labelledby="clTitle">
+    <div class="settings-head">
+      <h2 id="clTitle">패치 내역</h2>
+      <button type="button" class="delete-btn" id="clCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="setting" id="clLockBox">
+      <span class="setting-title">비밀번호 확인</span>
+      <input type="password" id="clPinInput" inputmode="numeric" autocomplete="off" placeholder="비밀번호 입력">
+      <button type="button" class="btn primary full" id="clUnlockBtn">확인</button>
+      <p class="status" id="clPinError" aria-live="polite"></p>
+    </div>
+    <div class="setting hidden-section" id="clListBox">
+      <div id="clList" class="date-words" style="max-height:55vh;margin-bottom:0"></div>
+    </div>
   </dialog>
   <div id="saveWarning" class="save-warning hidden-section">이 브라우저에 저장할 수 없어요. 시크릿 모드나 앱 속 브라우저가 아닌 일반 브라우저에서 열어 주세요.</div>
 
