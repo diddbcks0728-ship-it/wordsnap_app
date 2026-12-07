@@ -344,6 +344,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v1.12', '패치 내역 비밀번호 67 입력 시 안내 문구 표시'],
       ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
       ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
       ['v1.9', '설정창 패치 내역 버튼 타원 모양 다듬기'],
@@ -366,7 +367,14 @@
       $('clListBox').classList.add('hidden-section');
     }
     function unlockChangelog() {
-      if ($('clPinInput').value.trim() !== '1129') {
+      const pin = $('clPinInput').value.trim();
+      if (pin === '67') {
+        $('clPinError').textContent = '67';
+        $('clPinError').classList.remove('error');
+        $('clPinInput').select();
+        return;
+      }
+      if (pin !== '1129') {
         $('clPinError').textContent = '비밀번호가 올바르지 않습니다.';
         $('clPinError').classList.add('error');
         $('clPinInput').select();
@@ -465,7 +473,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.11</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.12</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
