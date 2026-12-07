@@ -60,8 +60,8 @@
   .num { color:#fff; width:32px; height:32px; font-size:calc(13px * var(--fs)); background:var(--active); }
   .list-meta { margin-left:auto; font-size:calc(12px * var(--fs)); font-weight:700; background:var(--soft); color:var(--accent); padding:4px 12px; border-radius:99px; }
 
-  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s ease; }
-  .btn:active, .answer-btn:active { transform:scale(.96); }
+  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform 90ms ease-out,opacity 90ms ease-out; }
+  .btn:active, .answer-btn:active { transform:scale(.98); opacity:.86; }
   .btn:hover { opacity:.92; }
   .btn:disabled { opacity:.45; cursor:default; }
   .primary { color:#fff; background:var(--active); }
@@ -126,22 +126,16 @@
   .round-label { font-weight:800; font-size:calc(13px * var(--fs)); background:var(--soft); color:var(--accent); border-radius:99px; padding:6px 13px; }
   .counter { font-size:calc(12px * var(--fs)); color:var(--muted); }
   .study-progress { height:5px; margin:0 22px; }
-  .flashcard { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:290px; margin:16px 12px; padding:32px 18px; text-align:center; border-radius:34px; transition:transform .12s cubic-bezier(.22,1,.36,1),opacity .12s ease; will-change:transform,opacity; }
-  .flashcard.leave-known { opacity:0; transform:translateX(-16px) scale(.985); }
-  .flashcard.leave-again { opacity:0; transform:translateX(16px) scale(.985); }
-  .flashcard.enter { animation:cardEnter .18s cubic-bezier(.22,1,.36,1); }
-  @keyframes cardEnter { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:none; } }
+  .flashcard { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:290px; margin:16px 12px; padding:32px 18px; text-align:center; border-radius:34px; }
   .eyebrow { font-size:calc(11px * var(--fs)); font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
   .word-big { font-size:calc(clamp(28px,7vw,42px) * var(--fs)); line-height:1.2; font-weight:850; word-break:break-all; }
   .meaning { width:100%; margin-top:18px; padding:14px 16px; border-radius:22px; background:var(--soft); color:#2f2678; font-size:calc(clamp(17px,4vw,22px) * var(--fs)); font-weight:700; overflow-wrap:anywhere; }
-  .meaning:not(.hidden) { animation:meaningIn .16s cubic-bezier(.22,1,.36,1); }
-  @keyframes meaningIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
   .flashcard.sentence-mode .word-big { font-size:calc(clamp(18px,4.6vw,24px) * var(--fs)); font-weight:750; line-height:1.55; word-break:normal; overflow-wrap:anywhere; }
   .flashcard.sentence-mode .meaning { font-size:calc(clamp(15px,4vw,19px) * var(--fs)); line-height:1.6; }
   .my-answer { margin-top:20px; }
   #revealBtn { padding:12px 28px; }
   .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 12px 16px; }
-  .answer-btn { min-height:68px; border-radius:99px; font-size:calc(15px * var(--fs)); font-weight:800; transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .16s ease; }
+  .answer-btn { min-height:68px; border-radius:99px; font-size:calc(15px * var(--fs)); font-weight:800; transition:transform 90ms ease-out,opacity 90ms ease-out; }
   .answer-btn span { display:block; font-size:calc(11px * var(--fs)); font-weight:600; opacity:.85; }
   .actions .known { color:#fff; grid-column:1; grid-row:1; background:var(--active); }
   .actions .again { grid-column:2; grid-row:1; }
@@ -425,7 +419,7 @@
       <button type="button" class="btn primary full" id="installBtn">홈 화면에 앱 설치</button>
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
-    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.5</p>
+    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.6</p>
   </dialog>
   <div id="saveWarning" class="save-warning hidden-section">이 브라우저에 저장할 수 없어요. 시크릿 모드나 앱 속 브라우저가 아닌 일반 브라우저에서 열어 주세요.</div>
 
@@ -1336,11 +1330,9 @@
 
   function currentCard() { return testQueue[currentIndex]; }
 
-  function renderCard(animate = true) {
+  function renderCard() {
     const c = currentCard();
     if (!c) { finishRound(); return; }
-    const card = document.querySelector('.flashcard');
-    card.classList.remove('leave-known', 'leave-again', 'enter');
     const isPassage = studyMode === 'passage';
     $('cardEyebrow').textContent = c.eyebrow;
     $('cardWord').textContent = c.front;
@@ -1354,10 +1346,6 @@
     $('counter').textContent = `${currentIndex + 1} / ${testQueue.length}`;
     $('studyProgress').style.width = `${(currentIndex / testQueue.length) * 100}%`;
     updateMastered();
-    if (animate) {
-      void card.offsetWidth;
-      card.classList.add('enter');
-    }
   }
 
   function updateMastered() {
@@ -1372,23 +1360,14 @@
   });
 
   function mark(known) {
-    if (cardBusy) return;
     const c = currentCard(); if (!c) return;
-    cardBusy = true;
     if (known) mastered.add(c.id);
     else retryQueue.push(c);
     recordAnswer(c.id, known);
     currentIndex++;
     saveStudySession();
-
-    const card = document.querySelector('.flashcard');
-    card.classList.remove('enter');
-    card.classList.add(known ? 'leave-known' : 'leave-again');
-    setTimeout(() => {
-      cardBusy = false;
-      if (currentIndex >= testQueue.length) finishRound();
-      else renderCard(true);
-    }, 120);
+    if (currentIndex >= testQueue.length) finishRound();
+    else renderCard();
   }
 
   $('knownBtn').addEventListener('click', () => mark(true));
@@ -1398,7 +1377,7 @@
     if (retryQueue.length) {
       testQueue = retryQueue; retryQueue = []; currentIndex = 0; round++;
       saveStudySession();
-      renderCard(true);
+      renderCard();
     } else {
       clearStudySession(activeSessionKey);
       updateStartBtnLabel();

@@ -1,5 +1,5 @@
 ﻿// ?뚯씪???섏젙?댁꽌 ?ㅼ떆 ?щ┫ ??踰꾩쟾 ?レ옄瑜??щ젮 二쇱꽭??
-const CACHE = 'wordsnap-v1.5';
+const CACHE = 'wordsnap-v1.6';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // 湲瑗닿낵 ?쇱씠釉뚮윭由щ쭔 ?몃??먯꽌 罹먯떆 (API쨌?대씪?곕뱶 ?붿껌? ??ν븯吏 ?딆쓬)
 const CDN = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
