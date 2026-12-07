@@ -344,6 +344,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
       ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
       ['v1.9', '설정창 패치 내역 버튼 타원 모양 다듬기'],
       ['v1.8', '패치 내역 보기(비밀번호 보호) 추가'],
@@ -464,7 +465,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.10</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.11</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
@@ -1014,7 +1015,7 @@
       const img = new Image();
       img.onload = () => {
         URL.revokeObjectURL(img.src);
-        const maxDim = 1280;
+        const maxDim = 1600;
         let width = img.width, height = img.height;
         if (width > maxDim || height > maxDim) {
           if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
@@ -1026,7 +1027,7 @@
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
         resolve({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1] });
       };
       img.onerror = err => { compressedCache.delete(file); reject(err); };
@@ -1052,6 +1053,7 @@
     $('imagePreviewWrap').classList.remove('hidden-section');
     $('extractBtn').disabled = false;
     $('extractBtn').textContent = files.length + '장의 사진에서 단어 추출';
+    e.target.value = '';
   });
 
   let preferredModelIdx = 0;
@@ -1099,7 +1101,12 @@
 
   async function analyzeImage(file) {
     const imageData = await compressImage(file);
-    const prompt = `단어장/교재 이미지의 주요 영어 표제어, 대표 한국어 뜻, 품사(n/v/adj/adv/prep/phr/other)를 추출하세요. 예문은 제외하세요.`;
+    const prompt = `단어장/교재 이미지에서 실제로 보이는 영어 표제어와 대표 한국어 뜻, 품사만 정확히 추출하세요.
+규칙:
+1. 이미지에 실제로 적혀 있는 단어만 추출하고, 보이지 않거나 추측한 단어는 절대 만들어내지 마세요.
+2. 같은 단어를 중복해서 반복하지 마세요.
+3. 예문, 파생어 설명, 페이지 번호는 제외하고 핵심 표제어와 뜻만 추출하세요.
+4. 품사는 n, v, adj, adv, prep, phr, other 중 하나만 쓰고, 영어 단어가 안 보이면 빈 배열 []을 반환하세요.`;
 
     const data = await callGemini({
       contents: [{ parts: [{ text: prompt }, { inlineData: imageData }] }],
@@ -1118,8 +1125,8 @@
           }
         },
         thinkingConfig: { thinkingBudget: 0 },
-        temperature: 0.1,
-        maxOutputTokens: 8192
+        temperature: 0,
+        maxOutputTokens: 4096
       }
     });
     let text = (data.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('') || '[]';
@@ -1161,23 +1168,28 @@
         return items;
       }));
 
+      const seen = new Set(words.filter(w => !w.removed).map(w => w.english.trim().toLowerCase()));
       results.flat().forEach(item => {
-        if (item.english && item.meaning) {
-          words.push(makeWord(item.english.trim(), item.meaning.trim(), item.pos || '', today));
-          newCount++;
-        }
+        const en = (item.english || '').trim();
+        const ko = (item.meaning || '').trim();
+        const key = en.toLowerCase();
+        if (!en || !ko || !/[a-zA-Z]/.test(en) || key === ko.toLowerCase() || seen.has(key)) return;
+        seen.add(key);
+        words.push(makeWord(en, ko, item.pos || '', today));
+        newCount++;
       });
       saveData();
       renderWords();
+      selectedImages = [];
       $('ocrProgress').style.width = '100%';
-      $('ocrStatus').textContent = `${newCount}개의 단어가 성공적으로 추출되었습니다.`;
+      $('ocrStatus').textContent = newCount ? `${newCount}개의 단어가 성공적으로 추출되었습니다.` : '새로운 단어를 찾지 못했습니다. (중복 제외)';
     } catch(err) {
       console.error('단어 추출 실패 원인:', err);
       $('ocrStatus').textContent = `단어 추출 실패: ${err.message || '이미지 상태 및 네트워크를 확인해 주세요.'}`;
       $('ocrStatus').classList.add('error');
     } finally {
-      $('extractBtn').disabled = false;
-      $('extractBtn').textContent = '단어 추출하기';
+      $('extractBtn').disabled = !selectedImages.length;
+      $('extractBtn').textContent = selectedImages.length ? `${selectedImages.length}장의 사진에서 단어 추출` : '단어 추출하기';
     }
   });
 
