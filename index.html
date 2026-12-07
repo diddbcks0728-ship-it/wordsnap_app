@@ -425,7 +425,7 @@
       <button type="button" class="btn primary full" id="installBtn">홈 화면에 앱 설치</button>
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
-    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.4</p>
+    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.5</p>
   </dialog>
   <div id="saveWarning" class="save-warning hidden-section">이 브라우저에 저장할 수 없어요. 시크릿 모드나 앱 속 브라우저가 아닌 일반 브라우저에서 열어 주세요.</div>
 
@@ -1186,6 +1186,10 @@
         });
         box.appendChild(row);
       });
+      const dProg = sessionProgressText('vocab:date:' + date);
+      const cProg = sessionProgressText('vocab:cum:' + date);
+      $('startDailyTestBtn').textContent = dProg ? `해당 날짜 복습 이어하기 ${dProg}` : '해당 날짜 단어 복습';
+      $('startCumulativeTestBtn').textContent = cProg ? `누적 복습 이어하기 ${cProg}` : '선택 날짜까지 누적 복습';
     }
   });
 
@@ -1204,13 +1208,18 @@
       const box = $('pDatePassages');
       box.innerHTML = '';
       list.forEach(p => {
+        const prog = sessionProgressText('passage:' + p.id);
         const item = document.createElement('div');
         item.className = 'passage-item';
         item.innerHTML = `<strong>${escapeHtml(p.title)}</strong><small>${p.sentences.length}문장</small>
-          <div class="passage-actions"><button class="btn secondary">이 본문 다시 외우기</button></div>`;
+          <div class="passage-actions"><button class="btn secondary">${prog ? `이어하기 ${prog}` : '이 본문 다시 외우기'}</button></div>`;
         item.querySelector('button').addEventListener('click', () => startPassageTest([p]));
         box.appendChild(item);
       });
+      const pdProg = sessionProgressText('passage:date:' + date);
+      const pcProg = sessionProgressText('passage:cum:' + date);
+      $('pStartDailyBtn').textContent = pdProg ? `해당 날짜 복습 이어하기 ${pdProg}` : '해당 날짜 본문 복습';
+      $('pStartCumulativeBtn').textContent = pcProg ? `누적 복습 이어하기 ${pcProg}` : '선택 날짜까지 누적 복습';
     }
   });
 
@@ -1242,14 +1251,20 @@
       localStorage.setItem(SESSION_KEY, JSON.stringify(sessions));
     } catch (e) {}
   }
+  function sessionProgressText(key) {
+    const s = loadStudySessions()[key];
+    if (s && Array.isArray(s.testQueue) && s.currentIndex < s.testQueue.length && (s.currentIndex > 0 || s.round > 1)) {
+      return `(${s.currentIndex + 1}/${s.testQueue.length})`;
+    }
+    return '';
+  }
   function updateStartBtnLabel() {
-    const saved = loadStudySessions()['vocab:all'];
+    const prog = sessionProgressText('vocab:all');
     const btn = $('startBtn');
-    if (!btn) return;
-    if (saved && Array.isArray(saved.testQueue) && saved.currentIndex < saved.testQueue.length && (saved.currentIndex > 0 || saved.round > 1)) {
-      btn.textContent = `전체 단어 암기 이어하기 (${saved.currentIndex + 1}/${saved.testQueue.length}) →`;
-    } else {
-      btn.textContent = '전체 단어 암기 시작 →';
+    if (btn) btn.textContent = prog ? `전체 단어 암기 이어하기 ${prog} →` : '전체 단어 암기 시작 →';
+    if (openPassageId) {
+      const pProg = sessionProgressText('passage:' + openPassageId);
+      $('detailStartBtn').textContent = pProg ? `퀴즈 이어하기 ${pProg} →` : '문장 해석 퀴즈 →';
     }
   }
 
@@ -1396,7 +1411,7 @@
 
   function exitStudy() {
     showView(studyMode === 'passage' ? 'passageModuleView' : 'vocabModuleView');
-    vocabCal.refresh(); passageCal.refresh();
+    vocabCal.refresh(); passageCal.refresh(); renderPassages();
     updateStartBtnLabel();
   }
   $('restartStudyBtn').addEventListener('click', () => {
@@ -1426,13 +1441,14 @@
     } else {
       box.innerHTML = '';
       [...passages].reverse().forEach(p => {
+        const prog = sessionProgressText('passage:' + p.id);
         const item = document.createElement('div');
         item.className = 'passage-item';
         item.innerHTML = `<strong>${escapeHtml(p.title)}</strong>
           <small>${escapeHtml(p.date)} · ${p.sentences.length}문장</small>
           <div class="passage-actions">
             <button class="btn secondary" data-act="view">해석 보기</button>
-            <button class="btn primary" data-act="quiz">퀴즈</button>
+            <button class="btn primary" data-act="quiz">${prog ? `이어하기 ${prog}` : '퀴즈'}</button>
             <button class="btn secondary" data-act="del">삭제</button>
           </div>`;
         item.querySelector('[data-act="view"]').addEventListener('click', () => openPassage(p.id, true));
@@ -1471,6 +1487,8 @@
       });
       list.appendChild(row);
     });
+    const pProg = sessionProgressText('passage:' + id);
+    $('detailStartBtn').textContent = pProg ? `퀴즈 이어하기 ${pProg} →` : '문장 해석 퀴즈 →';
     $('passageDetail').classList.remove('hidden-section');
     if (scroll) $('passageDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
