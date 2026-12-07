@@ -419,7 +419,7 @@
       <button type="button" class="btn primary full" id="installBtn">홈 화면에 앱 설치</button>
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
-    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.6</p>
+    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.7</p>
   </dialog>
   <div id="saveWarning" class="save-warning hidden-section">이 브라우저에 저장할 수 없어요. 시크릿 모드나 앱 속 브라우저가 아닌 일반 브라우저에서 열어 주세요.</div>
 
@@ -730,6 +730,7 @@
       title: p.title || '제목 없는 본문',
       date: p.date || getTodayStr(),
       studiedDates: Array.isArray(p.studiedDates) ? p.studiedDates : [],
+      removed: !!p.removed,
       sentences: p.sentences.map(x => ({ id: x.id || makeId('s'), english: x.english || '', korean: x.korean || '' }))
     }));
   }
@@ -1206,8 +1207,17 @@
         const item = document.createElement('div');
         item.className = 'passage-item';
         item.innerHTML = `<strong>${escapeHtml(p.title)}</strong><small>${p.sentences.length}문장</small>
-          <div class="passage-actions"><button class="btn secondary">${prog ? `이어하기 ${prog}` : '이 본문 다시 외우기'}</button></div>`;
-        item.querySelector('button').addEventListener('click', () => startPassageTest([p]));
+          <div class="passage-actions">
+            <button class="btn secondary" data-act="study">${prog ? `이어하기 ${prog}` : '이 본문 다시 외우기'}</button>
+            <button class="btn secondary" data-act="del" style="flex:0 0 auto;padding:9px 14px">완전 삭제</button>
+          </div>`;
+        item.querySelector('[data-act="study"]').addEventListener('click', () => startPassageTest([p]));
+        item.querySelector('[data-act="del"]').addEventListener('click', () => {
+          if (!confirm(`'${p.title}' 본문을 캘린더에서도 완전히 삭제할까요?`)) return;
+          passages = passages.filter(x => x.id !== p.id);
+          if (openPassageId === p.id) closePassage();
+          saveData(); renderPassages(); passageCal.refresh();
+        });
         box.appendChild(item);
       });
       const pdProg = sessionProgressText('passage:date:' + date);
@@ -1414,12 +1424,13 @@
 
   function renderPassages() {
     const box = $('passageList');
-    $('passageCount').textContent = passages.length + '개';
-    if (!passages.length) {
+    const listed = passages.filter(p => !p.removed);
+    $('passageCount').textContent = listed.length + '개';
+    if (!listed.length) {
       box.innerHTML = '<div class="empty">저장된 본문이 없습니다.<br>본문 사진을 올려 분석해 주세요.</div>';
     } else {
       box.innerHTML = '';
-      [...passages].reverse().forEach(p => {
+      [...listed].reverse().forEach(p => {
         const prog = sessionProgressText('passage:' + p.id);
         const item = document.createElement('div');
         item.className = 'passage-item';
@@ -1433,8 +1444,8 @@
         item.querySelector('[data-act="view"]').addEventListener('click', () => openPassage(p.id, true));
         item.querySelector('[data-act="quiz"]').addEventListener('click', () => startPassageTest([p]));
         item.querySelector('[data-act="del"]').addEventListener('click', () => {
-          if (!confirm('이 본문을 삭제하시겠습니까?\n캘린더의 학습 기록도 함께 삭제됩니다.')) return;
-          passages = passages.filter(x => x.id !== p.id);
+          if (!confirm('이 본문을 목록에서 삭제하시겠습니까?\n캘린더 기록은 남아 있습니다.')) return;
+          p.removed = true;
           if (openPassageId === p.id) closePassage();
           saveData(); renderPassages(); passageCal.refresh();
         });
