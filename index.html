@@ -24,7 +24,7 @@
   body { margin:0; min-height:100vh; isolation:isolate; color:var(--ink); line-height:1.5; word-break:keep-all;
     font-family:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,system-ui,sans-serif; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
   /* 흐릿한 배경: 유리 너머로 비치는 색 */
-  body::before { content:""; position:fixed; inset:-60px; z-index:-1; pointer-events:none;
+  body::before { content:""; position:fixed; inset:-60px; z-index:-1; pointer-events:none; transform:translateZ(0); will-change:transform;
     background:radial-gradient(ellipse 80% 32% at 50% 0%,#dcd7ff,transparent 100%),radial-gradient(ellipse 50% 24% at 95% 70%,#e9ddff,transparent 100%),#f5f5fb; }
   button,input,select,textarea { font:inherit; color:inherit; }
   button { cursor:pointer; touch-action:manipulation; }
@@ -32,10 +32,10 @@
   .shell { width:min(780px,100%); margin:0 auto; padding:14px 14px 40px; }
   .hidden-section, .meaning.hidden { display:none !important; }
 
-  /* 유리 재질 */
+  /* 유리 재질 (120fps 최적화: 블러는 상단 헤더에만 적용) */
   header, .panel, .module-card, .stat, .tab-group, .streak-hero, .btn, .nav-btn, .answer-btn, .flashcard, .save-warning {
-    background:var(--glass); border:0; box-shadow:var(--rim);
-    -webkit-backdrop-filter:blur(18px) saturate(170%); backdrop-filter:blur(18px) saturate(170%); }
+    background:var(--glass); border:0; box-shadow:var(--rim); }
+  header { -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); transform:translateZ(0); }
 
   header { display:flex; justify-content:space-between; align-items:center; position:sticky; top:max(8px,env(safe-area-inset-top)); z-index:10; min-height:60px; padding:9px 10px; margin-bottom:18px; border-radius:99px; }
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:calc(17px * var(--fs)); cursor:pointer; }
@@ -60,9 +60,9 @@
   .num { color:#fff; width:32px; height:32px; font-size:calc(13px * var(--fs)); background:var(--active); }
   .list-meta { margin-left:auto; font-size:calc(12px * var(--fs)); font-weight:700; background:var(--soft); color:var(--accent); padding:4px 12px; border-radius:99px; }
 
-  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform .1s,filter .15s; }
+  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform .14s cubic-bezier(.22,1,.36,1),opacity .14s ease; }
   .btn:active, .answer-btn:active { transform:scale(.96); }
-  .btn:hover { filter:brightness(1.08); }
+  .btn:hover { opacity:.92; }
   .btn:disabled { opacity:.45; cursor:default; }
   .primary { color:#fff; background:var(--active); }
   .full { width:100%; }
@@ -166,7 +166,7 @@
   .stamp-cell { cursor:default; justify-content:center; gap:2px; }
   .stamp { display:grid; place-items:center; width:25px; height:25px; border-radius:99px; background:var(--active); color:#fff; font-size:calc(15px * var(--fs)); font-weight:900; }
 
-  header { background:rgba(255,255,255,.62); -webkit-backdrop-filter:blur(30px) saturate(170%); backdrop-filter:blur(30px) saturate(170%); }
+  header { background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); }
   #passageDetail { scroll-margin-top:86px; }
   button:focus-visible, summary:focus-visible, label:focus-visible { outline:3px solid #9c90ff; outline-offset:2px; }
   @media(min-width:521px) { .panel { padding:22px; } }
@@ -179,9 +179,9 @@
   .outline { color:var(--accent); }
   .actions .again { background:#fff; }
 
-  /* 공통 유리 광택 */
-  header,.panel,.module-card,.stat,.tab-group,.flashcard,.btn,.nav-btn,.answer-btn { background:var(--glass); border:0; box-shadow:var(--rim);
-    -webkit-backdrop-filter:blur(26px) saturate(180%); backdrop-filter:blur(26px) saturate(180%); }
+  /* 공통 유리 광택 (GPU 레이어 최적화) */
+  header,.panel,.module-card,.stat,.tab-group,.flashcard,.btn,.nav-btn,.answer-btn { background:var(--glass); border:0; box-shadow:var(--rim); }
+  .panel,.module-card,.passage-item,.word-row,.concept { contain:layout style; }
   .panel,.module-card,.stat,.flashcard,.btn,.nav-btn,.answer-btn,.tab-group,.streak-hero { position:relative; }
   header::before,.panel::before,.module-card::before,.stat::before,.flashcard::before,.btn::before,.nav-btn::before,.answer-btn::before,.tab-group::before,.streak-hero::before {
     content:""; position:absolute; inset:0; border-radius:inherit; padding:1.2px; pointer-events:none; background:var(--edge);
@@ -419,7 +419,7 @@
       <button type="button" class="btn primary full" id="installBtn">홈 화면에 앱 설치</button>
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
-    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.2</p>
+    <p class="status" id="appVersion" style="text-align:center;margin-top:14px">WordSnap v1.3</p>
   </dialog>
   <div id="saveWarning" class="save-warning hidden-section">이 브라우저에 저장할 수 없어요. 시크릿 모드나 앱 속 브라우저가 아닌 일반 브라우저에서 열어 주세요.</div>
 
