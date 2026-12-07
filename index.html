@@ -60,9 +60,8 @@
   .num { color:#fff; width:32px; height:32px; font-size:calc(13px * var(--fs)); background:var(--active); }
   .list-meta { margin-left:auto; font-size:calc(12px * var(--fs)); font-weight:700; background:var(--soft); color:var(--accent); padding:4px 12px; border-radius:99px; }
 
-  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform 90ms ease-out,opacity 90ms ease-out; }
-  .btn:active, .answer-btn:active { transform:scale(.98); opacity:.86; }
-  .btn:hover { opacity:.92; }
+  .btn { border-radius:99px; padding:12px 16px; font-weight:750; font-size:calc(14px * var(--fs)); text-align:center; transition:transform 90ms ease-out; }
+  .btn:active, .answer-btn:active { transform:scale(.98); }
   .btn:disabled { opacity:.45; cursor:default; }
   .primary { color:#fff; background:var(--active); }
   .full { width:100%; }
@@ -135,7 +134,7 @@
   .my-answer { margin-top:20px; }
   #revealBtn { padding:12px 28px; }
   .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 12px 16px; }
-  .answer-btn { min-height:68px; border-radius:99px; font-size:calc(15px * var(--fs)); font-weight:800; transition:transform 90ms ease-out,opacity 90ms ease-out; }
+  .answer-btn { min-height:68px; border-radius:99px; font-size:calc(15px * var(--fs)); font-weight:800; transition:transform 90ms ease-out; }
   .answer-btn span { display:block; font-size:calc(11px * var(--fs)); font-weight:600; opacity:.85; }
   .actions .known { color:#fff; grid-column:1; grid-row:1; background:var(--active); }
   .actions .again { grid-column:2; grid-row:1; }
@@ -345,6 +344,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
       ['v1.9', '설정창 패치 내역 버튼 타원 모양 다듬기'],
       ['v1.8', '패치 내역 보기(비밀번호 보호) 추가'],
       ['v1.7', '본문 암기장 목록 삭제 시 캘린더 기록 유지 및 캘린더 완전 삭제 지원'],
@@ -464,7 +464,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.9</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.10</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
