@@ -391,6 +391,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v2.1', '상식·넌센스 퀴즈 문제 60선 대폭 확충 및 보기 랜덤 섞기 적용'],
       ['v2.0', '퀴즈 모듈 추가(외운 단어·본문·본 개념서 복습 퀴즈 & 영어 상식·넌센스 퀴즈)'],
       ['v1.12', '영어 개념서 목차·단원 리더 개편(공식·비교표·하이라이트·O/X·확인퀴즈·검색)'],
       ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
@@ -514,7 +515,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v2.0</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v2.1</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
@@ -2303,6 +2304,7 @@
 
   /* ===== 퀴즈 모듈 ===== */
   const FUN_QUIZZES = [
+    // 영어 상식 30선
     { type: 'trivia', q: "전 세계에서 쓰이는 'OK'의 원래 유래는?", opts: ["19세기 미국 신문의 일부러 틀린 줄임말(Oll Korrect)", "영국 왕실 문서의 승인 도장(Official King)", "고대 그리스어 '좋다'를 뜻하는 Oka", "최초의 전화기 버튼 이름"], ans: 0, exp: "1839년 미국 신문에서 'All Correct'를 장난삼아 'Oll Korrect'로 줄여 쓰던 유행이 살아남았습니다." },
     { type: 'trivia', q: "월급을 뜻하는 'Salary'는 어떤 식재료에서 유래했을까요?", opts: ["밀가루", "소금(Salt)", "올리브유", "후추"], ans: 1, exp: "고대 로마에서 병사들에게 소금을 살 수 있는 수당(salarium)을 주던 것에서 유래했습니다." },
     { type: 'trivia', q: "'Bluetooth(블루투스)'라는 이름의 유래는?", opts: ["푸른 빛을 내는 LED 부품", "10세기 바이킹 왕의 별명", "발명가가 좋아하던 파란 사탕", "바다 밑 광케이블 프로젝트"], ans: 1, exp: "스칸디나비아를 통일한 덴마크 왕 하랄드 '블루투스'(푸른 이빨)처럼 기기들을 하나로 잇는다는 뜻입니다." },
@@ -2313,6 +2315,28 @@
     { type: 'trivia', q: "단어 'Queue(줄)'에서 실제로 발음되는 글자는?", opts: ["맨 앞 Q 하나만", "뒤의 ueue만", "Q와 마지막 e", "모두 다른 소리로 발음"], ans: 0, exp: "Queue는 맨 앞의 Q(/kjuː/)만 소리 나고 뒤의 ueue는 전부 묵음입니다." },
     { type: 'trivia', q: "'Sandwich(샌드위치)'의 원래 유래는?", opts: ["모래(Sand) 위에서 먹던 빵", "영국 샌드위치 백작의 이름", "두 마을을 잇는 다리 이름", "선원들의 비상식량 약자"], ans: 1, exp: "18세기 샌드위치 백작이 카드 게임 중 자리를 뜨지 않으려고 빵 사이에 고기를 끼워 먹은 데서 유래했습니다." },
     { type: 'trivia', q: "'Deadline(마감일)'이 원래 뜻하던 것은?", opts: ["신문 인쇄 잉크가 마르는 선", "교도소·수용소의 사살 금지선", "배가 항구에 닿는 한계선", "달리기 결승선"], ans: 1, exp: "남북전쟁 당시 포로수용소에서 넘으면 총을 쏘는 '죽음의 선'에서 마감 기한이란 뜻이 나왔습니다." },
+    { type: 'trivia', q: "'Goodbye'는 원래 어떤 문장이 줄어들어 만들어졌을까요?", opts: ["Good boy", "God be with ye", "Go by now", "Good day to you"], ans: 1, exp: "'신이 그대와 함께하시길(God be with ye)'이 세월이 흐르며 줄어들어 Goodbye가 됐습니다." },
+    { type: 'trivia', q: "'Muscle(근육)'의 어원이 된 동물은 무엇일까요?", opts: ["사자", "작은 생쥐", "말", "독수리"], ans: 1, exp: "고대 로마인들이 팔에 힘을 줄 때 알통이 피부 아래 작은 쥐(musculus) 같다고 해서 붙인 이름입니다." },
+    { type: 'trivia', q: "'Disaster(재난)'의 어원인 'aster'는 무엇을 뜻할까요?", opts: ["불", "별", "바다", "바람"], ans: 1, exp: "그리스어 dis(나쁜) + aster(별)에서 유래해, 별자리가 불길하면 재앙이 온다고 믿었던 데서 왔습니다." },
+    { type: 'trivia', q: "'Robot(로봇)'이라는 단어는 어느 나라 말에서 나왔을까요?", opts: ["미국 영어", "체코어 '강제 노동(robota)'", "독일어 '기계'", "라틴어 '움직임'"], ans: 1, exp: "1920년 체코 작가 카렐 차페크의 희곡에서 강제 노동을 뜻하는 robota를 따와 처음 만들었습니다." },
+    { type: 'trivia', q: "'Window(창문)'의 고대 어원 뜻은?", opts: ["빛의 문", "바람의 눈(wind + eye)", "하늘의 구멍", "벽의 틈"], ans: 1, exp: "고대 노르드어 vindauga(바람 vind + 눈 auga)에서 왔습니다. 유리창 없던 시절 바람 통로였기 때문이죠." },
+    { type: 'trivia', q: "'Ketchup(케첩)'은 원래 무엇으로 만든 소스였을까요?", opts: ["토마토", "발효 생선", "딸기", "콩"], ans: 1, exp: "17세기 중국 남부의 발효 생선 소스 '케찹'이 동남아와 유럽을 거치며 토마토 케첩으로 변했습니다." },
+    { type: 'trivia', q: "'Candidate(후보자)'는 고대 로마에서 어떤 옷을 입은 사람이었을까요?", opts: ["붉은 망토", "하얀 옷(toga candida)", "검은 정장", "황금 갑옷"], ans: 1, exp: "공직 출마자가 순수함과 결백을 보여주기 위해 하얀 토가(candida)를 입은 데서 유래했습니다." },
+    { type: 'trivia', q: "'Trivia(사소한 상식)'의 원래 뜻은?", opts: ["세 개의 길(삼거리)", "작은 돌멩이", "세 권의 책", "저녁 식사"], ans: 0, exp: "로마 시대 세 길(tri-via)이 만나는 교차로에서 사람들이 나누던 가벼운 잡담에서 유래했습니다." },
+    { type: 'trivia', q: "'Companion(동료)'의 어원 뜻으로 알맞은 것은?", opts: ["함께 걷는 사람", "함께 빵을 나누는 사람", "같은 배를 탄 사람", "함께 싸우는 사람"], ans: 1, exp: "라틴어 com(함께) + panis(빵)가 합쳐져 밥을 같이 먹는 사이라는 뜻에서 출발했습니다." },
+    { type: 'trivia', q: "영어 단어 'Nice'의 중세 이전 원래 뜻은?", opts: ["매우 부유한", "어리석은·무지한", "가장 빠른", "용감한"], ans: 1, exp: "라틴어 nescius(무지한)에서 출발해 '까다로운'을 거쳐 지금의 '좋은·친절한'으로 바뀌었습니다." },
+    { type: 'trivia', q: "'Spam(스팸 메일)'이라는 이름이 붙게 된 계기는?", opts: ["스팸 회사 해킹 사건", "영국 코미디 프로그램의 스팸 도배 장면", "초기 인터넷 개발자의 별명", "우체국 분류 코드 SPAM"], ans: 1, exp: "영국 코미디 '몬티 파이튼'에서 식당 메뉴가 온통 스팸으로 도배된 장면에서 유래했습니다." },
+    { type: 'trivia', q: "'Nightmare(악몽)'에서 'mare'의 원래 뜻은?", opts: ["암말", "가슴을 짓누르는 밤의 악령", "검은 바다", "어두운 숲"], ans: 1, exp: "암말(mare)이 아니라 잠자는 사람의 가슴을 누른다고 믿었던 옛 전설의 악령(mara)을 뜻합니다." },
+    { type: 'trivia', q: "인사말 'Hello'가 전 세계로 퍼지게 된 결정적 계기는?", opts: ["셰익스피어 희곡", "전화기 발명과 에디슨의 추천", "영국 해군의 암호", "비행기 승무원 인사"], ans: 1, exp: "에디슨이 전화 응답 인사로 'Hello'를 쓰자고 밀면서 전 세계 공용 인사로 자리 잡았습니다." },
+    { type: 'trivia', q: "'Alphabet(알파벳)'이란 이름은 어디서 왔을까요?", opts: ["알파와 베타(그리스 첫 두 글자)", "고대 이집트 신의 이름", "알프스 산맥의 문자", "라틴어 '모든 글자'"], ans: 0, exp: "그리스 문자의 첫 글자 Alpha(α)와 두 번째 글자 Beta(β)를 합쳐서 Alphabet이 됐습니다." },
+    { type: 'trivia', q: "영어에서 모음(a, e, i, o, u) 없이 쓰이는 대표적인 긴 단어는?", opts: ["Rhythm", "Strong", "Bright", "Silent"], ans: 0, exp: "Rhythm(리듬)은 a, e, i, o, u 없이 y만으로 발음되는 대표적인 단어입니다." },
+    { type: 'trivia', q: "알파벳 26글자가 모두 들어있어 폰트 테스트에 쓰이는 문장은?", opts: ["The quick brown fox jumps over the lazy dog.", "Every good boy does fine.", "Time flies like an arrow.", "Practice makes perfect."], ans: 0, exp: "A부터 Z까지 26개 알파벳이 모두 들어있는 대표적인 팬그램(pangram) 문장입니다." },
+    { type: 'trivia', q: "'Bookkeeper'가 영어에서 특이한 단어로 꼽히는 이유는?", opts: ["모음이 5개 연속 나온다", "같은 글자 쌍(oo-kk-ee)이 3번 연속 나온다", "거꾸로 읽어도 같다", "세계에서 가장 긴 단어다"], ans: 1, exp: "oo, kk, ee처럼 알파벳 쌍이 3번 연속 이어지는 영어에서 매우 드문 일반 단어입니다." },
+    { type: 'trivia', q: "원래 중세 영어에서 'Girl'은 누구를 가리키는 말이었을까요?", opts: ["성별 상관없이 모든 어린이", "귀족 집안의 딸", "노래 부르는 소녀", "아기 고양이"], ans: 0, exp: "중세 영어에선 남녀 구분 없이 어린이를 girl이라 불렀고, 남자아이는 knave girl 등으로 구분했습니다." },
+    { type: 'trivia', q: "영어 문장에서 가장 흔하게 등장하는 단어 1위는?", opts: ["is", "and", "the", "a"], ans: 2, exp: "정관사 the가 전체 영어 문장 단어 빈도에서 약 5% 안팎으로 압도적 1위입니다." },
+    { type: 'trivia', q: "문법적으로 완전한 가장 짧은 영어 평서문은?", opts: ["Go.", "I am.", "Me too.", "Yes."], ans: 1, exp: "주어(I)와 동사(am)를 모두 갖춘 가장 짧은 완전한 문장은 'I am.'입니다. (명령문은 'Go!')" },
+
+    // 영어 넌센스 30선
     { type: 'nonsense', q: "What has keys, but can't open any locks?\n(열쇠는 많은데 자물쇠는 하나도 못 여는 것은?)", opts: ["A piano (피아노)", "A wallet (지갑)", "A phone (휴대폰)", "A safe (금고)"], ans: 0, exp: "피아노 건반도 영어로 key(keys)라고 부르기 때문이에요!" },
     { type: 'nonsense', q: "Which letter of the alphabet has the most water?\n(알파벳 중 물이 가장 많은 글자는?)", opts: ["O", "W", "C", "R"], ans: 2, exp: "C는 바다를 뜻하는 'Sea'와 발음이 같기 때문입니다!" },
     { type: 'nonsense', q: "Why is 6 afraid of 7?\n(왜 숫자 6은 7을 무서워할까요?)", opts: ["7이 더 커서", "Because 7 8(ate) 9!", "7이 홀수라서", "7 뒤에 0이 붙어서"], ans: 1, exp: "7, 8, 9를 읽으면 'Seven ate(8) nine(7이 9를 잡아먹었다)'과 발음이 같기 때문이에요!" },
@@ -2322,7 +2346,27 @@
     { type: 'nonsense', q: "What gets wetter the more it dries?\n(무언가를 말릴수록 자기는 더 젖어가는 것은?)", opts: ["A sponge (스펀지)", "A towel (수건)", "The sun (태양)", "An umbrella (우산)"], ans: 1, exp: "수건(towel)은 물기를 닦아 말릴수록(dry) 자기가 젖으니까요!" },
     { type: 'nonsense', q: "What kind of tree can you carry in your hand?\n(손 안에 들고 다닐 수 있는 나무는?)", opts: ["A pine (소나무)", "A palm (야자수/손바닥)", "An oak (참나무)", "A maple (단풍나무)"], ans: 1, exp: "'palm'에는 '야자수'와 '손바닥' 두 가지 뜻이 모두 들어있어요!" },
     { type: 'nonsense', q: "What has one eye, but cannot see?\n(눈이 하나 있는데 볼 수 없는 것은?)", opts: ["A needle (바늘)", "A camera (카메라)", "A potato (감자)", "A storm (폭풍)"], ans: 0, exp: "바늘귀를 영어로 'the eye of a needle'이라고 부릅니다!" },
-    { type: 'nonsense', q: "Why did the student eat his homework?\n(학생이 왜 자기 숙제를 먹었을까요?)", opts: ["배가 너무 고파서", "종이가 달콤해서", "선생님이 'a piece of cake'라고 해서", "강아지인 척하려고"], ans: 2, exp: "선생님이 숙제가 'a piece of cake(식은 죽 먹기 = 아주 쉽다)'라고 말해서 진짜 케이크인 줄 알았대요!" }
+    { type: 'nonsense', q: "Why did the student eat his homework?\n(학생이 왜 자기 숙제를 먹었을까요?)", opts: ["배가 너무 고파서", "종이가 달콤해서", "선생님이 'a piece of cake'라고 해서", "강아지인 척하려고"], ans: 2, exp: "선생님이 숙제가 'a piece of cake(식은 죽 먹기 = 아주 쉽다)'라고 말해서 진짜 케이크인 줄 알았대요!" },
+    { type: 'nonsense', q: "What has a neck, but no head?\n(목은 있는데 머리가 없는 것은?)", opts: ["A bottle (병)", "A giraffe (기린)", "A guitar (기타)", "A scarf (목도리)"], ans: 0, exp: "병목(the neck of a bottle)은 있지만 머리는 없죠!" },
+    { type: 'nonsense', q: "What has teeth, but cannot bite?\n(이는 있는데 물 수 없는 것은?)", opts: ["A shark (상어)", "A comb (빗)", "A fork (포크)", "A zipper (지퍼)"], ans: 1, exp: "빗살을 영어로 teeth(the teeth of a comb)라고 합니다!" },
+    { type: 'nonsense', q: "What has legs, but doesn't walk?\n(다리는 있는데 걷지 못하는 것은?)", opts: ["A table (탁자)", "A spider (거미)", "A runner (달리기 선수)", "A robot (로봇)"], ans: 0, exp: "탁자 다리(table legs)는 4개나 있지만 걷지 못하죠!" },
+    { type: 'nonsense', q: "What has a face and two hands, but no arms or legs?\n(얼굴과 두 손은 있는데 팔다리가 없는 것은?)", opts: ["A clock (시계)", "A mirror (거울)", "A doll (인형)", "A coin (동전)"], ans: 0, exp: "시계 문자판(face)과 시침·분침(hands)은 있지만 팔다리는 없습니다!" },
+    { type: 'nonsense', q: "What begins with T, ends with T, and has T in it?\n(T로 시작하고 T로 끝나고 안에 T가 들어있는 것은?)", opts: ["A teapot (찻주전자)", "A tent (텐트)", "A ticket (티켓)", "A tomato (토마토)"], ans: 0, exp: "teapot은 T로 시작하고 T로 끝나며, 안에 차(Tea = T)가 들어있어요!" },
+    { type: 'nonsense', q: "Which word becomes shorter when you add two letters to it?\n(두 글자를 더 붙이면 오히려 더 짧아지는 단어는?)", opts: ["Short", "Small", "Little", "Tiny"], ans: 0, exp: "'Short'에 '-er' 두 글자를 붙이면 'Shorter(더 짧은)'가 되니까요!" },
+    { type: 'nonsense', q: "What has words, but never speaks?\n(단어들은 잔뜩 있는데 절대 말을 안 하는 것은?)", opts: ["A book (책)", "A parrot (앵무새)", "A radio (라디오)", "A singer (가수)"], ans: 0, exp: "책(book) 속에는 수많은 단어(words)가 있지만 입으로 말하진 않죠!" },
+    { type: 'nonsense', q: "What can travel around the world while staying in a corner?\n(구석에 가만히 있으면서 전 세계를 여행할 수 있는 것은?)", opts: ["A stamp (우표)", "A plane (비행기)", "A suitcase (여행 가방)", "A map (지도)"], ans: 0, exp: "우표(stamp)는 편지 봉투 구석(corner)에 붙어서 전 세계로 날아갑니다!" },
+    { type: 'nonsense', q: "What runs all around a backyard, yet never moves?\n(뒷마당을 빙 둘러 달리지만 절대 움직이지 않는 것은?)", opts: ["A fence (울타리)", "A dog (강아지)", "Water (물)", "Wind (바람)"], ans: 0, exp: "울타리(fence)는 마당 둘레를 따라 쭉 뻗어(run) 있지만 제자리에 서 있죠!" },
+    { type: 'nonsense', q: "Why can't a bicycle stand on its own?\n(자전거는 왜 혼자 서 있지 못할까요?)", opts: ["Because it is two-tired! (바퀴가 2개 / 너무 피곤해서)", "바퀴가 둥글어서", "바람이 불어서", "무거워서"], ans: 0, exp: "'two-tired(바퀴 두 개)'와 'too tired(너무 피곤한)'의 발음이 똑같기 때문이에요!" },
+    { type: 'nonsense', q: "What kind of room has no doors or windows?\n(문도 없고 창문도 없는 방(room)은?)", opts: ["A mushroom (버섯)", "A classroom (교실)", "A bedroom (침실)", "A bathroom (욕실)"], ans: 0, exp: "mush'room'은 이름에 room이 들어가지만 버섯이라 문도 창문도 없어요!" },
+    { type: 'nonsense', q: "What kind of coat is always put on wet?\n(항상 젖은 상태로 입는 코트는?)", opts: ["A coat of paint (페인트 칠)", "A raincoat (우비)", "A winter coat (겨울 코트)", "A fur coat (모피 코트)"], ans: 0, exp: "페인트 한 겹을 영어로 'a coat of paint'라고 하며, 항상 젖은 채로 바릅니다!" },
+    { type: 'nonsense', q: "What has to be broken before you can use it?\n(사용하기 전에 반드시 깨뜨려야 하는 것은?)", opts: ["An egg (달걀)", "A phone (휴대폰)", "A glass (유리잔)", "A promise (약속)"], ans: 0, exp: "달걀(egg)은 껍데기를 깨야 요리해서 먹을 수 있죠!" },
+    { type: 'nonsense', q: "What goes up, but never comes down?\n(올라가기만 하고 절대 내려오지 않는 것은?)", opts: ["Your age (나이)", "A balloon (풍선)", "A ball (공)", "Rain (비)"], ans: 0, exp: "나이(age)는 매년 올라가기만 하고 거꾸로 내려오지 않아요!" },
+    { type: 'nonsense', q: "What is full of holes, yet still holds water?\n(구멍이 숭숭 뚫려 있는데도 물을 담을 수 있는 것은?)", opts: ["A sponge (스펀지)", "A bucket (양동이)", "A net (그물)", "A cup (컵)"], ans: 0, exp: "스펀지(sponge)는 구멍이 가득하지만 물을 쏙 머금고 있죠!" },
+    { type: 'nonsense', q: "Why are fish so smart?\n(물고기들은 왜 그렇게 똑똑할까요?)", opts: ["Because they live in schools! (학교/떼를 지어 살아서)", "물을 많이 마셔서", "잠을 안 자서", "눈이 커서"], ans: 0, exp: "물고기 '떼'를 영어로 'a school of fish'라고 부르기 때문이에요!" },
+    { type: 'nonsense', q: "What falls in winter, but never gets hurt?\n(겨울에 떨어지지만 절대 다치지 않는 것은?)", opts: ["Snow (눈)", "Ice (얼음)", "A leaf (나뭇잎)", "A tree (나무)"], ans: 0, exp: "눈(snow)은 하늘에서 떨어져도(fall) 절대 다치지 않죠!" },
+    { type: 'nonsense', q: "Which letter is always asking 'why'?\n(항상 '왜(Why)?'라고 물어보는 알파벳은?)", opts: ["Y", "Q", "W", "I"], ans: 0, exp: "알파벳 Y는 'Why(왜)'와 발음이 똑같기 때문입니다!" },
+    { type: 'nonsense', q: "What kind of cup doesn't hold water?\n(물을 담을 수 없는 컵(cup)은?)", opts: ["A cupcake (컵케이크)", "A teacup (찻잔)", "A paper cup (종이컵)", "A trophy cup (트로피)"], ans: 0, exp: "컵케이크(cupcake)는 빵이라 물을 담을 수 없어요!" },
+    { type: 'nonsense', q: "What is easy to get into, but hard to get out of?\n(들어가기는 쉬운데 나오기는 어려운 것은?)", opts: ["Trouble (문제·곤경)", "A house (집)", "A car (자동차)", "A park (공원)"], ans: 0, exp: "영어 관용 표현에 'get into trouble(곤경에 빠지다)'이 있듯이, 사고 치기는 쉽고 수습하긴 어렵죠!" }
   ];
 
   const FALLBACK_WORD_MEANINGS = ['포기하다', '유지하다', '제공하다', '발견하다', '결심하다', '설명하다', '경험하다', '연결하다'];
@@ -2513,7 +2557,11 @@
   $('startFunQuizBtn').addEventListener('click', () => {
     const list = FUN_QUIZZES
       .filter(x => quizFunFilter === 'all' || x.type === quizFunFilter)
-      .map(x => ({ cat: x.type === 'trivia' ? '영어 상식' : '영어 넌센스', q: x.q, opts: x.opts, ans: x.ans, exp: x.exp }));
+      .map(x => {
+        const correct = x.opts[x.ans];
+        const opts = shuffle(x.opts);
+        return { cat: x.type === 'trivia' ? '영어 상식' : '영어 넌센스', q: x.q, opts, ans: opts.indexOf(correct), exp: x.exp };
+      });
     startQuizRunner(shuffle(list).slice(0, 10), 'fun');
   });
   $('qExitBtn').addEventListener('click', showQuizMenu);
