@@ -142,18 +142,42 @@
   .done-icon { color:#fff; width:70px; height:70px; margin:0 auto 14px; font-size:calc(30px * var(--fs)); background:var(--active); }
   .study-footer { display:flex; justify-content:space-between; align-items:center; padding:12px 20px 18px; border-top:1px solid var(--line); font-size:calc(12px * var(--fs)); color:var(--muted); }
 
-  .concept summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:10px; padding:16px 18px; font-weight:800; font-size:calc(15px * var(--fs)); }
+  .concept summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:15px 16px; font-weight:800; font-size:calc(15px * var(--fs)); }
   .concept summary::-webkit-details-marker { display:none; }
-  .concept summary::after { content:"＋"; }
+  .concept summary::after { content:"＋"; flex-shrink:0; font-size:calc(16px * var(--fs)); }
   .concept[open] { background:#fff; }
   .concept[open] summary::after { content:"－"; }
-  .concept-body { padding:0 18px 16px; font-size:calc(14px * var(--fs)); }
-  .concept-body > p { margin:0 0 12px; }
-  .example { border-top:1px solid var(--line); padding:11px 0; }
-  .example b { display:inline-block; font-size:calc(11px * var(--fs)); background:var(--soft); color:var(--accent); border-radius:99px; padding:3px 10px; margin-bottom:5px; }
-  .example div { font-weight:700; }
-  .example small { font-size:calc(13px * var(--fs)); color:var(--muted); }
-  .tip { background:var(--soft); color:#2f2678; border-radius:20px; padding:13px 14px; font-size:calc(13px * var(--fs)); margin-top:4px; }
+  .concept-head { display:flex; align-items:center; gap:10px; min-width:0; }
+  .concept-num { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; flex-shrink:0; background:var(--soft); color:var(--accent); font-size:calc(12px * var(--fs)); font-weight:800; }
+  .concept-title-wrap { min-width:0; }
+  .concept-title-wrap strong { display:block; line-height:1.3; }
+  .concept-sub { display:block; font-size:calc(11.5px * var(--fs)); font-weight:600; color:var(--muted); margin-top:2px; }
+  .concept-body { padding:0 16px 16px; font-size:calc(13.5px * var(--fs)); }
+  .concept-body > p { margin:0 0 12px; line-height:1.6; }
+  .g-toolbar { display:flex; gap:8px; margin-bottom:12px; }
+  .g-toolbar .word-input { flex:1; }
+  .g-toolbar .btn { flex:0 0 auto; padding:9px 13px; font-size:calc(12px * var(--fs)); border-radius:16px; }
+  .g-formula { background:var(--soft); border-left:3.5px solid var(--accent); border-radius:0 14px 14px 0; padding:10px 13px; margin:0 0 12px; font-size:calc(13px * var(--fs)); font-weight:750; color:#2f2678; line-height:1.55; }
+  .g-table { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:calc(12.5px * var(--fs)); border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  .g-table th, .g-table td { padding:8px 9px; text-align:left; border-bottom:1px solid var(--line); }
+  .g-table th { background:var(--soft); color:var(--accent); font-weight:800; }
+  .g-table tr:last-child td { border-bottom:0; }
+  .g-hl { background:var(--soft); color:var(--accent); padding:1px 5px; border-radius:6px; font-weight:800; }
+  .example { border-top:1px solid var(--line); padding:10px 0; }
+  .example b { display:inline-block; font-size:calc(11px * var(--fs)); background:var(--soft); color:var(--accent); border-radius:99px; padding:2px 9px; margin-bottom:5px; }
+  .example div { font-weight:700; line-height:1.55; }
+  .example small { display:block; font-size:calc(12.5px * var(--fs)); color:var(--muted); margin-top:2px; }
+  .g-ox { display:grid; gap:6px; margin:8px 0; padding:10px 12px; border-radius:14px; background:rgba(120,115,160,.07); font-size:calc(12.5px * var(--fs)); }
+  .g-ox-bad { color:#c42b35; font-weight:700; }
+  .g-ox-good { color:#15803d; font-weight:750; }
+  .tip { background:var(--soft); color:#2f2678; border-radius:16px; padding:11px 13px; font-size:calc(12.5px * var(--fs)); margin-top:8px; line-height:1.55; }
+  .g-quiz { margin-top:10px; padding:12px 13px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.5); }
+  .g-quiz-q { font-weight:750; font-size:calc(13px * var(--fs)); margin-bottom:8px; }
+  .g-quiz-opts { display:flex; flex-wrap:wrap; gap:6px; }
+  .g-quiz-opt { border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:99px; padding:6px 13px; font-size:calc(12.5px * var(--fs)); font-weight:700; }
+  .g-quiz-opt.ok { background:#16a34a; color:#fff; border-color:#16a34a; }
+  .g-quiz-opt.no { background:#dc2626; color:#fff; border-color:#dc2626; }
+  .g-quiz-res { margin:8px 0 0; font-size:calc(12px * var(--fs)); color:var(--muted); line-height:1.5; }
 
   .streak-hero { color:#fff; text-align:center; padding:24px; border-radius:40px; background:var(--active); }
   .streak-hero strong { display:block; font-size:calc(50px * var(--fs)); line-height:1.25; }
@@ -224,7 +248,10 @@
   :root[data-theme="dark"] .passage-item, :root[data-theme="dark"] .concept, :root[data-theme="dark"] .cal-cell:not(.empty-cell), :root[data-theme="dark"] .upload-area, :root[data-theme="dark"] .empty { background:rgba(255,255,255,.045); border-color:var(--line); }
   :root[data-theme="dark"] .concept[open] { background:rgba(255,255,255,.08); }
   :root[data-theme="dark"] .cal-cell.selected:not(.empty-cell) { background:var(--soft); border-color:var(--accent); }
-  :root[data-theme="dark"] .meaning, :root[data-theme="dark"] .tip { color:#ddd7ff; }
+  :root[data-theme="dark"] .meaning, :root[data-theme="dark"] .tip, :root[data-theme="dark"] .g-formula { color:#ddd7ff; }
+  :root[data-theme="dark"] .g-ox-bad { color:#ff9aa7; }
+  :root[data-theme="dark"] .g-ox-good { color:#86efac; }
+  :root[data-theme="dark"] .g-quiz { background:rgba(255,255,255,.04); }
   :root[data-theme="dark"] .secondary, :root[data-theme="dark"] .outline, :root[data-theme="dark"] .actions .again { background:var(--glass); }
   :root[data-theme="dark"] .save-warning { background:#3b141d; color:#ffb9c2; }
   :root[data-theme="dark"] .status.error { color:#ff9aa7; }
@@ -344,6 +371,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v1.12', '영어 개념서 교과서 스타일 개편(공식·비교표·하이라이트·O/X·확인퀴즈·검색)'],
       ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
       ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
       ['v1.9', '설정창 패치 내역 버튼 타원 모양 다듬기'],
@@ -465,7 +493,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.11</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.12</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
@@ -664,7 +692,11 @@
     </div>
     <div class="panel">
       <h2 class="section-head"><span class="num" id="gradeNum">1</span> <span id="gradeTitle"></span></h2>
-      <p style="font-size:calc(12px * var(--fs));color:var(--muted);margin:0 0 14px;">개념을 누르면 설명이 펼쳐져요. 학년별 배치는 교과서마다 다를 수 있어요.</p>
+      <div class="g-toolbar">
+        <input type="search" id="grammarSearch" class="word-input" placeholder="문법 검색 (예: 수동태, to부정사, 가정법)">
+        <button type="button" id="grammarToggleAllBtn" class="btn secondary">모두 펼치기</button>
+      </div>
+      <p style="font-size:calc(12px * var(--fs));color:var(--muted);margin:0 0 12px;">단원을 누르면 공식·비교표·확인 문제가 펼쳐져요. 학년별 진도는 교과서마다 다를 수 있어요.</p>
       <div id="conceptList" class="passage-list"></div>
     </div>
   </section>
@@ -1656,63 +1688,384 @@
     }
   });
 
-  /* ===== 영어 개념서 ===== */
-  // [제목, 설명, [[형태, 예문, 해석]], 주의할 점]
+  /* ===== 영어 개념서 (교과서형 정리) ===== */
   const GRAMMAR = {
     1: [
-      ["be동사", "'~이다, ~에 있다'. 주어에 따라 am, are, is를 써요.", [["I am", "I am a student.", "나는 학생이다."], ["You/We/They are", "They are in the park.", "그들은 공원에 있다."], ["He/She/It is", "She is kind.", "그녀는 친절하다."]], "부정문은 be동사 뒤에 not, 의문문은 be동사를 주어 앞으로 보내요. 과거형은 was / were."],
-      ["일반동사 현재형", "주어가 3인칭 단수면 동사에 -s 또는 -es를 붙여요.", [["동사원형", "I play soccer.", "나는 축구를 한다."], ["3인칭 단수 -(e)s", "He watches TV.", "그는 TV를 본다."], ["부정문 don't / doesn't", "She doesn't like milk.", "그녀는 우유를 좋아하지 않는다."], ["의문문 Do / Does", "Do you know him?", "너는 그를 아니?"]], "does, doesn't 뒤에는 항상 동사원형. have의 3인칭 단수는 has."],
-      ["명사와 관사", "셀 수 있는 명사는 단수와 복수를 구별해요.", [["a / an + 단수", "I have an apple.", "나는 사과 하나를 가지고 있다."], ["복수 -s, -es", "two boxes", "상자 두 개"], ["the (정해진 것)", "Close the door.", "그 문을 닫아라."]], "an은 첫 '발음'이 모음일 때 써요(an hour). 불규칙 복수: child → children, man → men."],
-      ["대명사", "명사를 대신하며, 자리에 따라 모양이 달라요.", [["주격", "He is my friend.", "그는 내 친구다."], ["소유격", "This is his bag.", "이것은 그의 가방이다."], ["목적격", "I like him.", "나는 그를 좋아한다."], ["소유대명사", "The pen is mine.", "그 펜은 내 것이다."]], "it's는 it is의 줄임말, its는 '그것의'."],
-      ["There is / There are", "'~이 있다'. 뒤의 명사에 맞춰 be동사를 정해요.", [["There is + 단수·셀 수 없는 명사", "There is a book on the desk.", "책상 위에 책이 한 권 있다."], ["There are + 복수", "There are many students.", "학생이 많이 있다."]], "이때 there는 '거기에'라고 해석하지 않아요."],
-      ["현재진행형", "'~하고 있다'. be동사 + 동사-ing", [["am/are/is + -ing", "I am studying now.", "나는 지금 공부하고 있다."], ["의문문", "Is he sleeping?", "그는 자고 있니?"]], "make → making, run → running, lie → lying. know, like 같은 상태동사는 보통 진행형으로 쓰지 않아요."],
-      ["일반동사 과거형", "과거의 일은 동사의 과거형으로 나타내요.", [["규칙 -ed", "We visited Busan.", "우리는 부산을 방문했다."], ["불규칙", "I went home.", "나는 집에 갔다."], ["didn't + 원형", "He didn't come.", "그는 오지 않았다."], ["Did + 주어 + 원형", "Did you eat lunch?", "너는 점심을 먹었니?"]], "study → studied, stop → stopped. did 뒤에는 동사원형."],
-      ["조동사 can, will", "동사에 뜻을 더해요. 뒤에는 동사원형이 와요.", [["can: ~할 수 있다", "She can swim.", "그녀는 수영할 수 있다."], ["will: ~할 것이다", "I will call you.", "너에게 전화할게."], ["be going to", "We are going to travel.", "우리는 여행할 예정이다."]], "He cans (X). 조동사에는 -s를 붙이지 않아요."],
-      ["의문사", "무엇을 묻는지에 따라 의문사를 골라 문장 앞에 써요.", [["what, who, which", "What do you want?", "무엇을 원하니?"], ["when, where, why", "Where does she live?", "그녀는 어디에 사니?"], ["how", "How old are you?", "몇 살이니?"]], "How many + 복수명사, How much + 셀 수 없는 명사."],
-      ["명령문과 감탄문", "명령문은 동사원형으로 시작하고, 감탄문은 What이나 How를 써요.", [["명령문", "Be quiet.", "조용히 해."], ["부정 명령문", "Don't run.", "뛰지 마."], ["What + (a/an) + 형 + 명", "What a nice day it is!", "정말 좋은 날이구나!"], ["How + 형/부", "How fast he runs!", "그는 정말 빨리 달리는구나!"]], "권유는 Let's + 동사원형."]
+      {
+        title: "be동사", sub: "am · are · is / was · were",
+        desc: "'~이다, ~에 있다'라는 뜻을 나타내며 주어의 인칭과 수에 따라 모양이 바뀝니다.",
+        formula: "긍정: 주어 + am/are/is | 부정: + not | 의문: Am/Are/Is + 주어 ~?",
+        table: [["주어", "현재형", "과거형"], ["I", "am", "was"], ["You / We / They / 복수", "are", "were"], ["He / She / It / 단수", "is", "was"]],
+        examples: [["~이다 (신분·상태)", "I **am** a middle school student.", "나는 중학생이다."], ["~에 있다 (위치)", "They **are** in the park.", "그들은 공원에 있다."], ["부정·의문", "**Is** she kind? — No, she **isn't**.", "그녀는 친절하니? — 아니, 그렇지 않아."]],
+        ox: ["He are my best friend.", "He is my best friend."],
+        tip: "일반동사(like, go 등)와 be동사는 한 문장에 나란히 쓸 수 없어요. (I am go X)",
+        quiz: { q: "빈칸에 알맞은 말은?  My friends ___ very kind.", opts: ["am", "is", "are"], ans: 2, exp: "주어 My friends가 복수이므로 are를 씁니다." }
+      },
+      {
+        title: "일반동사 현재형", sub: "현재 습관·사실 / 3인칭 단수 -(e)s",
+        desc: "be동사·조동사를 제외한 모든 동작·상태 동사입니다. 주어가 3인칭 단수(he, she, it 등)일 때 동사에 -(e)s를 붙입니다.",
+        formula: "긍정: 동사원형 / 3인칭 단수 -(e)s | 부정: don't / doesn't + 원형 | 의문: Do / Does + 주어 + 원형",
+        table: [["어미 규칙", "변화 예시"], ["대부분의 동사", "play → plays, like → likes"], ["-s, -sh, -ch, -x, -o", "watch → watches, go → goes"], ["자음 + y", "study → studies (모음+y: plays)"], ["불규칙", "have → has"]],
+        examples: [["1·2인칭 / 복수", "I **play** soccer after school.", "나는 방과 후에 축구를 한다."], ["3인칭 단수", "He **watches** TV every night.", "그는 매일 밤 TV를 본다."], ["부정·의문", "She **doesn't like** milk. / **Does** he know her?", "그녀는 우유를 좋아하지 않는다. / 그는 그녀를 아니?"]],
+        ox: ["Does she likes music?", "Does she like music?"],
+        tip: "does, doesn't 뒤에는 이미 3인칭 단수 표시를 했으므로 반드시 동사원형을 씁니다.",
+        quiz: { q: "괄호 안에서 알맞은 것은?  Tom ___ his homework every day.", opts: ["do", "does", "doing"], ans: 1, exp: "주어 Tom이 3인칭 단수이고 -o로 끝나므로 does를 씁니다." }
+      },
+      {
+        title: "명사와 관사", sub: "셀 수 있는 명사 · a / an / the",
+        desc: "셀 수 있는 명사는 단수·복수를 구별하고, 하나를 뜻할 때 a/an을, 서로 아는 특정 대상에는 the를 붙입니다.",
+        formula: "자음 발음 앞 → a | 모음 발음 앞 → an | 정해진 것·악기 → the",
+        table: [["복수형 규칙", "예시"], ["대부분 + -s", "book → books, apple → apples"], ["-s, -sh, -ch, -x + -es", "box → boxes, bus → buses"], ["자음+y → -ies / f(e) → -ves", "baby → babies, leaf → leaves"], ["불규칙 변화", "child → children, man → men, foot → feet"]],
+        examples: [["첫 '발음'이 모음", "I waited for **an hour**.", "나는 한 시간 동안 기다렸다. (h 묵음)"], ["정해진 대상", "Please close **the door**.", "그 문 좀 닫아 주세요."]],
+        ox: ["I have a umbrella.", "I have an umbrella."],
+        tip: "hour(아워)는 h가 묵음이라 an hour, university(유니버시티)는 첫 소리가 자음(j)이라 a university예요.",
+        quiz: { q: "빈칸에 알맞은 관사는?  She wants to be ___ honest person.", opts: ["a", "an", "필요 없음"], ans: 1, exp: "honest는 h가 묵음이라 첫 발음이 모음(/ɑː/)이므로 an을 씁니다." }
+      },
+      {
+        title: "인칭대명사", sub: "주격 · 소유격 · 목적격 · 소유대명사",
+        desc: "명사를 대신하는 말로 문장 속 자리(주어·소유·목적어)에 따라 형태가 바뀝니다.",
+        formula: "주격(~은/는) → 소유격(~의) + 명사 → 목적격(~을/를) → 소유대명사(~의 것)",
+        table: [["인칭", "주격", "소유격", "목적격", "소유대명사"], ["1인칭 단수", "I", "my", "me", "mine"], ["3인칭 남", "he", "his", "him", "his"], ["3인칭 여", "she", "her", "her", "hers"], ["3인칭 복수", "they", "their", "them", "theirs"]],
+        examples: [["주격·소유격", "**He** is **my** best friend.", "그는 나의 가장 친한 친구다."], ["목적격·소유대명사", "I like **him**. This pen is **mine**.", "나는 그를 좋아한다. 이 펜은 내 것이다."]],
+        ox: ["The dog wagged it's tail.", "The dog wagged its tail."],
+        tip: "it's는 it is(그것은 ~이다)의 줄임말이고, its는 '그것의'라는 소유격입니다.",
+        quiz: { q: "빈칸에 알맞은 말은?  This bag is not yours; it is ___.", opts: ["me", "my", "mine"], ans: 2, exp: "명사 없이 '~의 것'을 뜻할 때는 소유대명사 mine을 씁니다." }
+      },
+      {
+        title: "There is / There are", sub: "~이 있다 (존재 구문)",
+        desc: "어떤 장소에 무엇이 '있다'고 말할 때 씁니다. 동사의 수(is/are)는 바로 뒤에 나오는 주어(명사)에 맞춥니다.",
+        formula: "There is + 단수명사 / 셀 수 없는 명사 | There are + 복수명사",
+        examples: [["단수 명사", "**There is** a book on the desk.", "책상 위에 책이 한 권 있다."], ["복수 명사", "**There are** many students in the gym.", "체육관에 학생이 많이 있다."], ["부정·의문", "**Is there** any milk? — No, **there isn't**.", "우유가 좀 있니? — 아니, 없어."]],
+        ox: ["There is many apples in the basket.", "There are many apples in the basket."],
+        tip: "이 구문에서 there는 '거기에'라고 해석하지 않아요. 뒤에 A and B가 오면 복수 취급해 are를 씁니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  There ___ some water in the bottle.", opts: ["is", "are", "were"], ans: 0, exp: "water는 셀 수 없는 명사이므로 단수 취급하여 is를 씁니다." }
+      },
+      {
+        title: "현재진행형", sub: "be동사 + 동사-ing (~하고 있다)",
+        desc: "지금 이 순간 진행 중인 동작을 나타냅니다. be동사의 현재형(am/are/is) 뒤에 동사-ing를 씁니다.",
+        formula: "긍정: am/are/is + -ing | 부정: am/are/is + not + -ing | 의문: Am/Are/Is + 주어 + -ing?",
+        table: [["-ing 만들기", "예시"], ["대부분 + -ing", "read → reading, eat → eating"], ["e로 끝나면 e 빼고 + -ing", "make → making, write → writing"], ["단모음+단자음 → 자음 한 번 더", "run → running, sit → sitting"], ["-ie → -ying", "lie → lying, die → dying"]],
+        examples: [["진행 중", "I **am studying** English now.", "나는 지금 영어를 공부하고 있다."], ["의문문", "**Is** he **sleeping** in his room?", "그는 방에서 자고 있니?"]],
+        ox: ["I am knowing the answer.", "I know the answer."],
+        tip: "know(알다), like(좋아하다), have(가지다) 같은 상태동사는 보통 진행형(-ing)으로 쓰지 않습니다.",
+        quiz: { q: "올바른 -ing 형태는?  (계획하다: plan)", opts: ["planing", "planning", "plaining"], ans: 1, exp: "단모음+단자음으로 끝나는 1음절 동사는 마지막 자음을 한 번 더 써서 planning이 됩니다." }
+      },
+      {
+        title: "일반동사 과거형", sub: "규칙 -ed / 불규칙 · did / didn't",
+        desc: "과거에 일어난 일이나 상태를 나타낼 때 동사의 과거형을 씁니다.",
+        formula: "긍정: 주어 + 과거형 | 부정: didn't + 동사원형 | 의문: Did + 주어 + 동사원형?",
+        table: [["과거형 규칙", "예시"], ["대부분 + -ed", "visit → visited, play → played"], ["-e로 끝나면 + -d", "like → liked, love → loved"], ["자음+y → -ied", "study → studied, cry → cried"], ["불규칙 (암기 필수)", "go → went, eat → ate, see → saw, buy → bought"]],
+        examples: [["규칙·불규칙", "We **visited** Busan and **ate** seafood.", "우리는 부산에 가서 해산물을 먹었다."], ["부정·의문", "He **didn't come**. / **Did** you **eat** lunch?", "그는 오지 않았다. / 너는 점심을 먹었니?"]],
+        ox: ["Did you went there yesterday?", "Did you go there yesterday?"],
+        tip: "didn't와 Did가 이미 과거를 나타내므로 그 뒤에는 반드시 동사원형이 옵니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  She didn't ___ the movie.", opts: ["saw", "sees", "see"], ans: 2, exp: "didn't 뒤에는 항상 동사원형 see를 씁니다." }
+      },
+      {
+        title: "조동사 can, will", sub: "가능(~할 수 있다) · 미래(~할 것이다)",
+        desc: "동사 앞에 붙어 능력·허락·미래 등의 뜻을 더해주며, 조동사 뒤에는 항상 동사원형이 옵니다.",
+        formula: "주어 + can / will + 동사원형 | 부정: can't / won't + 원형 | 의문: Can / Will + 주어 + 원형?",
+        table: [["조동사", "뜻 / 바꿔 쓰기", "예문"], ["can", "~할 수 있다 (= be able to)", "She can swim."], ["will", "~할 것이다 (= be going to)", "I will call you."]],
+        examples: [["능력 (can)", "She **can swim** very well.", "그녀는 수영을 아주 잘할 수 있다."], ["미래 (will / be going to)", "We **are going to travel** next week.", "우리는 다음 주에 여행할 예정이다."]],
+        ox: ["He cans play the piano.", "He can play the piano."],
+        tip: "조동사는 주어가 3인칭 단수여도 -s를 붙이지 않고, will can처럼 조동사 두 개를 연달아 쓰지 못해요.",
+        quiz: { q: "어법상 어색한 문장은?", opts: ["Can you help me?", "He will goes home.", "She is able to drive."], ans: 1, exp: "조동사 will 뒤에는 동사원형 go가 와야 합니다." }
+      },
+      {
+        title: "의문사 의문문", sub: "who · what · which · when · where · why · how",
+        desc: "Yes/No가 아니라 구체적인 정보를 물을 때 의문사를 문장 맨 앞에 씁니다.",
+        formula: "의문사 + be동사 + 주어 ~? | 의문사 + do/does/did + 주어 + 동사원형 ~?",
+        table: [["의문사", "묻는 내용", "자주 쓰는 표현"], ["who / what / which", "누구 / 무엇 / 어느 것", "What time ~? (몇 시)"], ["when / where / why", "언제 / 어디 / 왜", "Where ~ from? (출신)"], ["how", "어떻게 / 얼마나", "How many(수), How much(양·가격)"]],
+        examples: [["무엇·어디", "**What** do you want? / **Where** does she live?", "무엇을 원하니? / 그녀는 어디에 사니?"], ["수·양·나이", "**How many** books do you have?", "너는 책을 몇 권 가지고 있니?"]],
+        ox: ["How much students are in your class?", "How many students are in your class?"],
+        tip: "셀 수 있는 명사 복수는 How many, 셀 수 없는 명사나 가격은 How much를 씁니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  ___ did you get up this morning? — At 7.", opts: ["Where", "When", "Who"], ans: 1, exp: "대답이 시각(At 7)이므로 때를 묻는 When이 알맞습니다." }
+      },
+      {
+        title: "명령문과 감탄문", sub: "동사원형 시작 / What · How 감탄",
+        desc: "명령문은 주어(You)를 생략하고 동사원형으로 시작하며, 감탄문은 놀람·감동을 강조해 말합니다.",
+        formula: "명령: 동사원형 / Don't + 원형 | What + (a/an) + 형 + 명 (+ 주 + 동)! | How + 형/부 (+ 주 + 동)!",
+        examples: [["명령·부정 명령", "**Be** quiet. / **Don't run** in the hall.", "조용히 해. / 복도에서 뛰지 마."], ["What 감탄문", "**What a nice day** it is!", "정말 멋진 날이구나!"], ["How 감탄문", "**How fast** he runs!", "그는 정말 빨리 달리는구나!"]],
+        ox: ["What fast he runs!", "How fast he runs!"],
+        tip: "명사까지 포함해 감탄하면 What, 형용사·부사만 강조하면 How를 씁니다. 권유는 Let's + 동사원형!",
+        quiz: { q: "빈칸에 알맞은 것은?  ___ beautiful flowers these are!", opts: ["How", "What", "What a"], ans: 1, exp: "뒤에 복수명사(flowers)가 있으므로 a 없이 What만 씁니다." }
+      }
     ],
     2: [
-      ["문장의 형식 (수여동사·5형식)", "동사에 따라 뒤에 오는 말의 구조가 달라져요.", [["감각동사 + 형용사", "You look happy.", "너는 행복해 보인다."], ["수여동사 + 사람 + 사물", "He gave me a gift.", "그는 나에게 선물을 주었다."], ["동사 + 사물 + 전치사 + 사람", "He gave a gift to me.", "그는 선물을 나에게 주었다."], ["동사 + 목적어 + 목적격보어", "The news made her sad.", "그 소식은 그녀를 슬프게 했다."]], "look happily (X). buy, make, cook은 for, ask는 of를 써요."],
-      ["to부정사", "to + 동사원형. 명사, 형용사, 부사처럼 쓰여요.", [["명사적: ~하는 것", "I want to learn Spanish.", "나는 스페인어를 배우고 싶다."], ["형용사적: ~할", "I have homework to do.", "나는 해야 할 숙제가 있다."], ["부사적: ~하기 위해", "He went out to buy milk.", "그는 우유를 사러 나갔다."], ["가주어 It", "It is fun to swim.", "수영하는 것은 재미있다."]], "-thing + 형용사 + to부정사: something cold to drink."],
-      ["동명사", "동사-ing가 '~하는 것'이라는 명사 역할을 해요.", [["주어", "Reading books is useful.", "책을 읽는 것은 유용하다."], ["동사의 목적어", "I enjoy cooking.", "나는 요리를 즐긴다."], ["전치사의 목적어", "Thank you for helping me.", "도와줘서 고마워."]], "enjoy, finish, mind, avoid + -ing / want, hope, decide, plan + to부정사."],
-      ["접속사", "절과 절을 이어 줘요.", [["when: ~할 때", "When I got home, he was asleep.", "내가 집에 왔을 때 그는 자고 있었다."], ["because: ~때문에", "I stayed in because it rained.", "비가 와서 안에 있었다."], ["if: ~라면", "If it rains, we will stay home.", "비가 오면 집에 있을 것이다."], ["that: ~라는 것", "I think that he is honest.", "나는 그가 정직하다고 생각한다."]], "시간·조건의 부사절에서는 미래의 일도 현재형: If it will rain (X)."],
-      ["조동사 may, must, should", "허락, 의무, 충고, 추측을 나타내요.", [["may: ~해도 된다, ~일지도", "You may go.", "가도 좋다."], ["must: ~해야 한다, ~임에 틀림없다", "You must wear a helmet.", "헬멧을 써야 한다."], ["have to: ~해야 한다", "She has to leave now.", "그녀는 지금 떠나야 한다."], ["should: ~하는 것이 좋다", "You should rest.", "너는 쉬는 게 좋아."]], "must not은 '~하면 안 된다', don't have to는 '~할 필요 없다'."],
-      ["비교급과 최상급", "둘 이상을 비교해요.", [["as + 원급 + as", "He is as tall as me.", "그는 나만큼 키가 크다."], ["비교급 + than", "This bag is lighter than that one.", "이 가방은 저것보다 가볍다."], ["the + 최상급", "She is the fastest in our class.", "그녀는 우리 반에서 가장 빠르다."]], "긴 단어는 more, most. good → better → best, bad → worse → worst. 비교급 강조는 much, even, a lot."],
-      ["현재완료", "have/has + 과거분사. 과거의 일이 현재와 연결돼요.", [["경험", "I have visited Jeju twice.", "나는 제주에 두 번 가 봤다."], ["계속", "She has lived here for five years.", "그녀는 여기서 5년째 살고 있다."], ["완료", "He has just finished it.", "그는 방금 그것을 끝냈다."], ["결과", "I have lost my key.", "열쇠를 잃어버렸다(지금도 없다)."]], "yesterday, ago, last week처럼 분명한 과거 표현과는 함께 쓰지 않아요. for + 기간, since + 시작 시점."],
-      ["수동태", "'~되다, ~당하다'. be동사 + 과거분사 (+ by 행위자)", [["현재", "English is spoken in many countries.", "영어는 많은 나라에서 사용된다."], ["과거", "The window was broken by Tom.", "창문은 Tom에 의해 깨졌다."], ["조동사", "It can be done.", "그것은 해낼 수 있다."]], "be interested in, be covered with, be known for처럼 by 대신 다른 전치사를 쓰기도 해요."],
-      ["관계대명사 (주격·목적격)", "접속사와 대명사 역할을 하며 앞의 명사를 꾸며요.", [["사람 who", "I know a boy who sings well.", "나는 노래를 잘하는 소년을 안다."], ["사물·동물 which", "This is the book which I bought.", "이것은 내가 산 책이다."], ["that (둘 다 가능)", "He has a dog that barks a lot.", "그에게는 많이 짖는 개가 있다."]], "목적격 관계대명사는 생략할 수 있어요: the book I bought."]
+      {
+        title: "문장의 형식 (2·4·5형식)", sub: "감각동사 · 수여동사 · 목적격보어",
+        desc: "동사의 종류에 따라 뒤에 오는 말의 개수와 순서(문장 형식)가 결정됩니다.",
+        formula: "2형식: 감각동사 + 형용사 | 4형식: 주+동+간목(사람)+직목(사물) | 5형식: 주+동+목+목적격보어",
+        table: [["형식", "구조", "4→3형식 전치사 변환"], ["2형식 감각", "look/sound/smell/taste/feel + 형용사", "—"], ["4형식 수여", "give/send/tell + 사람 + 사물", "→ to + 사람"], ["4형식 수여", "buy/make/cook + 사람 + 사물", "→ for + 사람 (ask → of)"]],
+        examples: [["감각동사 (2형식)", "You **look happy** today.", "너 오늘 행복해 보인다."], ["수여동사 (4형식 ↔ 3형식)", "He gave **me a gift**. = He gave **a gift to me**.", "그는 나에게 선물을 주었다."], ["5형식", "The news **made her sad**.", "그 소식은 그녀를 슬프게 했다."]],
+        ox: ["This soup smells wonderfully.", "This soup smells wonderful."],
+        tip: "우리말로 '~하게 보이다'라고 해서 부사(-ly)를 쓰지 않도록 주의하세요! 감각동사 뒤엔 형용사만 옵니다.",
+        quiz: { q: "4형식을 3형식으로 바꿀 때 빈칸은?  Mom bought a bike ___ me.", opts: ["to", "for", "of"], ans: 1, exp: "buy, make, cook 같은 동사는 3형식 전환 시 전치사 for를 씁니다." }
+      },
+      {
+        title: "to부정사", sub: "명사적 · 형용사적 · 부사적 용법",
+        desc: "'to + 동사원형' 형태로 문장에서 명사(~하는 것), 형용사(~할), 부사(~하기 위해) 역할을 합니다.",
+        formula: "명사적: ~하는 것 (주어 It ~ to) | 형용사적: 명사 + to | 부사적: ~하기 위해(목적)·감정의 원인",
+        table: [["용법", "역할 / 해석", "대표 패턴"], ["명사적", "~하는 것 (주어·목적어·보어)", "It is fun to swim."], ["형용사적", "~할, ~하는 (뒤에서 명사 수식)", "something cold to drink"], ["부사적", "~하기 위해 / ~해서(감정)", "happy to meet you"]],
+        examples: [["명사적 (가주어 It)", "**It** is fun **to learn** English.", "영어를 배우는 것은 재미있다."], ["형용사적", "I have a lot of homework **to do**.", "나는 해야 할 숙제가 많다."], ["부사적 (목적)", "He went out **to buy** milk.", "그는 우유를 사러 나갔다."]],
+        ox: ["I want something to cold drink.", "I want something cold to drink."],
+        tip: "-thing/-body/-one으로 끝나는 말은 '명사 + 형용사 + to부정사' 어순으로 꾸밉니다.",
+        quiz: { q: "밑줄 친 to부정사의 쓰임이 같은 것은?  I went to the library to study.", opts: ["I like to read.", "She has a book to read.", "He ran to catch the bus."], ans: 2, exp: "둘 다 '~하기 위해'라는 목적을 나타내는 부사적 용법입니다." }
+      },
+      {
+        title: "동명사", sub: "동사-ing (~하는 것) · 목적어 구별",
+        desc: "동사 뒤에 -ing를 붙여 명사처럼 주어·목적어·보어 자리에 씁니다.",
+        formula: "동사-ing = ~하는 것 | 전치사 뒤에는 반드시 동명사(-ing)",
+        table: [["구분", "대표 동사 (암기 필수)"], ["동명사(-ing)만 목적어", "enjoy, finish, mind, avoid, keep, give up"], ["to부정사만 목적어", "want, hope, decide, plan, expect, promise"], ["둘 다 가능 (뜻 같음)", "like, love, start, begin, hate"]],
+        examples: [["주어 (단수 취급)", "**Reading books** is very useful.", "책을 읽는 것은 매우 유용하다."], ["동사의 목적어", "I **enjoy cooking** on weekends.", "나는 주말에 요리하는 것을 즐긴다."], ["전치사의 목적어", "Thank you **for helping** me.", "도와줘서 고마워."]],
+        ox: ["I finished to clean my room.", "I finished cleaning my room."],
+        tip: "remember/forget은 + to(할 일) / + -ing(했던 일), stop은 + to(~하려고 멈춤) / + -ing(~하던 것을 멈춤)로 뜻이 달라집니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  Do you mind ___ the window?", opts: ["open", "to open", "opening"], ans: 2, exp: "mind(꺼리다)는 동명사(-ing)만을 목적어로 취합니다." }
+      },
+      {
+        title: "접속사", sub: "시간 · 이유 · 조건 · 명사절 that",
+        desc: "단어와 단어, 또는 문장과 문장(절)을 의미에 맞게 이어주는 연결 고리입니다.",
+        formula: "when(~할 때) · before/after · because(~때문에) · if(만약 ~라면) · that(~라는 것)",
+        examples: [["시간 (when)", "**When** I got home, he was asleep.", "내가 집에 왔을 때 그는 자고 있었다."], ["이유 (because vs because of)", "I stayed in **because** it rained.", "비가 와서 안에 있었다. (because of + 명사)"], ["조건 (if)", "**If it rains** tomorrow, we will stay home.", "내일 비가 오면 집에 있을 것이다."]],
+        ox: ["If it will rain tomorrow, I'll stay home.", "If it rains tomorrow, I'll stay home."],
+        tip: "when, if, before, after가 이끄는 시간·조건의 부사절에서는 미래의 일이라도 현재형을 씁니다!",
+        quiz: { q: "빈칸에 알맞은 것은?  We will go hiking if it ___ sunny tomorrow.", opts: ["is", "will be", "was"], ans: 0, exp: "조건의 부사절(if) 안에서는 미래 시제 대신 현재형 is를 씁니다." }
+      },
+      {
+        title: "조동사 may, must, should", sub: "허락 · 추측 · 의무 · 충고",
+        desc: "말하는 사람의 태도(허락, 강한 의무, 충고, 추측)를 동사에 더합니다.",
+        formula: "may(~해도 된다/~일지도) | must(~해야 한다/~임에 틀림없다) | should(~하는 게 좋다)",
+        table: [["부정 표현 비교", "뜻 (차이 주의!)"], ["must not + 원형", "~하면 안 된다 (금지)"], ["don't / doesn't have to + 원형", "~할 필요가 없다 (불필요)"]],
+        examples: [["허락·추측 (may)", "You **may go** home now. / It **may rain**.", "지금 집에 가도 좋다. / 비가 올지도 모른다."], ["의무·불필요", "You **must wear** a helmet. / You **don't have to** hurry.", "헬멧을 써야 한다. / 서두를 필요 없다."]],
+        ox: ["You must not to run here.", "You must not run here."],
+        tip: "must의 과거형은 had to를 쓰고, must not과 don't have to는 뜻이 완전히 다르니 꼭 구별하세요.",
+        quiz: { q: "'너는 거짓말을 해서는 안 된다'에 알맞은 것은?", opts: ["don't have to lie", "must not lie", "didn't have to lie"], ans: 1, exp: "강한 금지(~해서는 안 된다)는 must not을 씁니다." }
+      },
+      {
+        title: "비교급과 최상급", sub: "as ~ as · 비교급+than · the+최상급",
+        desc: "둘 이상의 사람이나 사물의 성질·정도를 비교할 때 씁니다.",
+        formula: "원급: as + 원급 + as | 비교급: -er / more ~ + than | 최상급: the + -est / most ~ (+ in/of)",
+        table: [["원급", "비교급", "최상급"], ["fast / nice", "faster / nicer", "fastest / nicest"], ["happy / big", "happier / bigger", "happiest / biggest"], ["famous (긴 단어)", "more famous", "most famous"], ["good / bad / many", "better / worse / more", "best / worst / most"]],
+        examples: [["원급 비교", "He is **as tall as** me.", "그는 나만큼 키가 크다."], ["비교급 강조", "This bag is **much lighter than** that one.", "이 가방은 저것보다 훨씬 더 가볍다."], ["최상급", "She is **the fastest** in our class.", "그녀는 우리 반에서 가장 빠르다."]],
+        ox: ["This book is very more interesting.", "This book is much more interesting."],
+        tip: "비교급을 '훨씬'으로 강조할 땐 very는 못 쓰고 much, even, far, a lot, still을 씁니다.",
+        quiz: { q: "빈칸에 들어갈 수 없는 말은?  Today is ___ colder than yesterday.", opts: ["much", "even", "very"], ans: 2, exp: "very는 원급만 꾸밀 수 있고 비교급 앞에는 쓸 수 없습니다." }
+      },
+      {
+        title: "현재완료", sub: "have / has + 과거분사 (p.p.)",
+        desc: "과거에 시작된 일이 현재까지 이어지거나 현재에 영향을 미칠 때 씁니다.",
+        formula: "have / has + p.p. | 부정: haven't / hasn't + p.p. | 의문: Have / Has + 주어 + p.p.?",
+        table: [["4가지 용법", "함께 자주 쓰는 말", "예문"], ["경험 (~한 적 있다)", "ever, never, before, once", "I have visited Jeju twice."], ["계속 (계속 ~해 왔다)", "for + 기간, since + 시점", "She has lived here for 5 years."], ["완료 (막/이미 ~했다)", "just, already, yet", "He has just finished it."], ["결과 (~해서 지금 ~하다)", "lost, gone 등", "I have lost my key."]],
+        examples: [["계속 (for / since)", "I **have known** him **since** 2022.", "나는 2022년부터 그를 알고 지냈다."], ["경험 (have been to vs gone to)", "She **has been to** London.", "그녀는 런던에 가 본 적이 있다. (갔다 옴)"]],
+        ox: ["I have seen him yesterday.", "I saw him yesterday."],
+        tip: "yesterday, ago, last week, When ~?처럼 분명한 과거를 나타내는 말과는 현재완료를 같이 쓸 수 없습니다.",
+        quiz: { q: "어법상 올바른 문장은?", opts: ["He has arrived an hour ago.", "I have lived here for 3 years.", "When have you met her?"], ans: 1, exp: "ago, When은 명확한 과거 시점이므로 현재완료와 함께 쓸 수 없습니다." }
+      },
+      {
+        title: "수동태", sub: "be동사 + 과거분사 (+ by 행위자)",
+        desc: "주어가 동작을 '하는' 것이 아니라 '당하거나 받는' 입장을 나타냅니다.",
+        formula: "능동: 주어 + 동사 + 목적어 → 수동: 목적어 + be동사 + p.p. (+ by 주어)",
+        table: [["시제·형태", "수동태 모양"], ["현재", "am / are / is + p.p."], ["과거", "was / were + p.p."], ["조동사 포함", "will / can / must + be + p.p."]],
+        examples: [["현재 수동태", "English **is spoken** in many countries.", "영어는 많은 나라에서 사용된다."], ["과거 수동태", "The window **was broken by** Tom.", "창문은 Tom에 의해 깨졌다."], ["by 외의 전치사", "I **am interested in** science.", "나는 과학에 관심이 있다."]],
+        ox: ["The letter wrote by Mina.", "The letter was written by Mina."],
+        tip: "be interested in, be covered with, be filled with, be known for처럼 by 대신 다른 전치사를 쓰는 숙어들이 많아요.",
+        quiz: { q: "수동태 문장으로 알맞은 것은?  This song ___ by many people.", opts: ["loves", "is loved", "is loving"], ans: 1, exp: "노래는 사람들에게 사랑을 '받는' 대상이므로 be + p.p.(is loved)를 씁니다." }
+      },
+      {
+        title: "관계대명사 (주격·목적격)", sub: "who · which · that",
+        desc: "'접속사 + 대명사' 역할을 하며 앞의 명사(선행사)를 뒤에서 길게 꾸며줍니다.",
+        formula: "선행사(명사) + who/which/that + (불완전한 문장)",
+        table: [["선행사", "주격 (뒤에 동사)", "목적격 (뒤에 주+동, 생략 가능)"], ["사람", "who / that", "who(m) / that"], ["사물·동물", "which / that", "which / that"]],
+        examples: [["주격 (생략 불가)", "I know a boy **who sings** well.", "나는 노래를 잘하는 소년을 안다."], ["목적격 (생략 가능)", "This is the book **(which) I bought**.", "이것은 내가 산 책이다."]],
+        ox: ["I have a friend which lives in Seoul.", "I have a friend who lives in Seoul."],
+        tip: "주격 관계대명사 뒤 동사의 수는 앞의 선행사에 맞춥니다. (a boy who sings / boys who sing)",
+        quiz: { q: "빈칸에 알맞은 것은?  Look at the dog ___ is running over there.", opts: ["who", "which", "whom"], ans: 1, exp: "선행사 the dog가 동물이므로 주격 관계대명사 which(또는 that)를 씁니다." }
+      }
     ],
     3: [
-      ["to부정사 심화", "의미상 주어와 자주 쓰는 구문을 익혀요.", [["for + 목적격 + to", "It is hard for me to wake up early.", "나는 일찍 일어나기가 어렵다."], ["성격 형용사 + of", "It is kind of you to help.", "도와주다니 친절하구나."], ["too ~ to: 너무 ~해서 …할 수 없다", "He is too young to drive.", "그는 너무 어려서 운전할 수 없다."], ["enough to: …할 만큼 ~한", "She is tall enough to reach it.", "그녀는 그것에 닿을 만큼 키가 크다."], ["의문사 + to", "I don't know what to do.", "무엇을 해야 할지 모르겠다."]], "too ~ to = so ~ that + 주어 + can't."],
-      ["5형식 (사역·지각동사)", "목적격보어의 형태를 동사에 따라 골라요.", [["make/have/let + 목 + 원형", "Mom made me clean my room.", "엄마는 내게 방 청소를 시켰다."], ["see/hear/feel + 목 + 원형·-ing", "I saw him crossing the street.", "나는 그가 길을 건너는 것을 보았다."], ["want/ask/tell + 목 + to", "She asked me to wait.", "그녀는 내게 기다려 달라고 했다."], ["help + 목 + 원형·to", "He helped me (to) move.", "그는 내가 이사하는 것을 도왔다."]], "get은 '시키다'의 뜻이어도 to부정사를 써요."],
-      ["분사", "동사가 형용사처럼 명사를 꾸미거나 보충해요.", [["현재분사: 능동·진행", "Look at the crying baby.", "우는 아기를 봐."], ["과거분사: 수동·완료", "He fixed the broken chair.", "그는 부서진 의자를 고쳤다."], ["길어지면 뒤에서 수식", "The girl sitting there is Mina.", "저기 앉아 있는 소녀는 미나다."]], "감정: 감정을 일으키면 -ing(boring), 감정을 느끼면 -ed(bored)."],
-      ["분사구문", "부사절을 분사를 이용해 짧게 줄인 표현이에요.", [["때", "Walking home, I met Jin.", "집에 걸어가다가 진을 만났다."], ["이유", "Feeling tired, she went to bed.", "피곤해서 그녀는 잠자리에 들었다."], ["부정 Not + -ing", "Not knowing the answer, he kept quiet.", "답을 몰라서 그는 조용히 있었다."]], "만드는 법: 접속사 생략 → 주절과 같은 주어 생략 → 동사를 -ing로."],
-      ["관계대명사 what·소유격", "what은 선행사를 포함해 '~하는 것'이라는 뜻이에요.", [["what = the thing(s) which", "What I need is sleep.", "내게 필요한 것은 잠이다."], ["whose (소유격)", "I have a friend whose dream is to fly.", "내게는 꿈이 비행인 친구가 있다."], ["계속적 용법 , which", "He passed, which surprised us.", "그는 합격했고, 그것은 우리를 놀라게 했다."]], "what 앞에는 선행사가 없어요. 콤마 뒤에는 that을 쓸 수 없어요."],
-      ["관계부사", "접속사와 부사 역할을 함께 해요.", [["장소 where", "This is the town where I grew up.", "이곳은 내가 자란 마을이다."], ["시간 when", "I remember the day when we met.", "우리가 만난 날을 기억한다."], ["이유 why", "Tell me the reason why you left.", "네가 떠난 이유를 말해 줘."], ["방법 how", "This is how I study.", "이것이 내가 공부하는 방법이다."]], "the way와 how는 함께 쓰지 않아요. 관계부사 뒤에는 완전한 문장이 와요."],
-      ["가정법 과거·과거완료", "사실과 반대되는 일을 가정해요.", [["과거: 현재 사실의 반대", "If I had time, I would help you.", "시간이 있다면 도울 텐데."], ["과거완료: 과거 사실의 반대", "If I had studied, I would have passed.", "공부했더라면 합격했을 텐데."], ["I wish + 과거", "I wish I were taller.", "키가 더 크면 좋을 텐데."], ["as if + 과거", "He talks as if he knew everything.", "그는 마치 다 아는 것처럼 말한다."]], "과거: If + 과거, would + 원형. 과거완료: If + had p.p., would have p.p."],
-      ["간접의문문", "의문문이 문장의 일부가 되면 '의문사 + 주어 + 동사' 순서가 돼요.", [["의문사 있음", "Do you know where he lives?", "그가 어디 사는지 아니?"], ["의문사 없음 if/whether", "I wonder if she is busy.", "그녀가 바쁜지 궁금하다."], ["think류는 의문사가 앞으로", "Who do you think he is?", "그가 누구라고 생각하니?"]], "의문사가 주어면 순서 그대로: I know who made it."],
-      ["시제의 일치와 과거완료", "과거보다 더 먼저 일어난 일은 had + 과거분사로 써요.", [["과거완료", "The train had left when I arrived.", "내가 도착했을 때 기차는 이미 떠났다."], ["시제 일치", "He said that he was hungry.", "그는 배고프다고 말했다."], ["예외: 불변의 진리", "She said the earth is round.", "그녀는 지구가 둥글다고 말했다."]], "역사적 사실은 항상 과거형을 써요."],
-      ["강조 구문과 so ~ that", "특정 부분을 강조하거나 결과를 나타내요.", [["It is ~ that", "It was Tom that broke the cup.", "컵을 깬 사람은 바로 Tom이었다."], ["do/does/did + 원형", "I do like it.", "나는 정말 그것이 좋아."], ["so ~ that: 너무 ~해서 …하다", "It was so hot that we stayed in.", "너무 더워서 우리는 안에 있었다."], ["so that: ~하도록", "Speak up so that we can hear.", "우리가 들을 수 있게 크게 말해."]], "so + 형/부 + that, such + (a/an) + 형 + 명 + that."]
+      {
+        title: "to부정사 심화", sub: "의미상 주어 · too ~ to · enough to · 의문사+to",
+        desc: "to부정사의 행동을 누가 하는지 밝히거나, 자주 쓰이는 관용 구문을 익힙니다.",
+        formula: "for + 목적격 + to (일반) | of + 목적격 + to (성격 형용사) | too ~ to | 형/부 + enough to",
+        table: [["구문", "뜻 / 바꿔 쓰기"], ["too + 형/부 + to", "너무 ~해서 …할 수 없다 (= so ~ that 주어 can't)"], ["형/부 + enough + to", "…할 만큼 충분히 ~하다 (= so ~ that 주어 can)"], ["의문사 + to부정사", "what/how/where + to (= 의문사 + 주어 + should + 원형)"]],
+        examples: [["의미상 주어 (for vs of)", "It is hard **for me to wake** up. / It is kind **of you to help**.", "내가 일어나기 어렵다. / 도와주다니 친절하구나."], ["too ~ to / enough to", "He is **too young to** drive. / She is **tall enough to** reach it.", "그는 너무 어려서 운전할 수 없다. / 그녀는 닿을 만큼 키가 크다."], ["의문사 + to", "I don't know **what to do**.", "무엇을 해야 할지 모르겠다."]],
+        ox: ["It is kind for you to say so.", "It is kind of you to say so."],
+        tip: "kind, nice, wise, foolish처럼 사람의 성품을 나타내는 형용사가 오면 의미상 주어로 of를 씁니다.",
+        quiz: { q: "빈칸에 알맞은 어순은?  He is ___ carry the box.", opts: ["enough strong to", "strong enough to", "too strong enough"], ans: 1, exp: "enough는 형용사·부사의 '뒤'에서 꾸며주므로 strong enough to 어순이 맞습니다." }
+      },
+      {
+        title: "5형식 (사역·지각동사)", sub: "make/have/let + 원형 · 지각 + 원형/-ing",
+        desc: "5형식 문장에서 동사의 종류에 따라 목적격보어 자리에 오는 동사 모양이 달라집니다.",
+        formula: "주어 + 동사 + 목적어 + 목적격보어 (원형 / -ing / to / p.p.)",
+        table: [["동사 종류", "목적격보어 형태", "대표 동사"], ["사역동사 (~시키다)", "동사원형", "make, have, let (get은 to부정사!)"], ["지각동사 (감각)", "동사원형 / -ing", "see, watch, hear, feel"], ["준사역", "동사원형 / to부정사", "help"], ["일반 5형식", "to부정사", "want, ask, tell, allow, advise"]],
+        examples: [["사역동사", "Mom **made me clean** my room.", "엄마는 내게 방 청소를 시켰다."], ["지각동사", "I **saw him crossing** the street.", "나는 그가 길을 건너는 것을 보았다."], ["일반 5형식", "She **asked me to wait** here.", "그녀는 내게 여기서 기다려 달라고 했다."]],
+        ox: ["My teacher told me study harder.", "My teacher told me to study harder."],
+        tip: "목적어와 목적격보어가 수동 관계(당하는 관계)이면 사역·지각동사여도 과거분사(p.p.)를 씁니다. (had my hair cut)",
+        quiz: { q: "빈칸에 알맞은 것은?  Dad didn't let me ___ out late.", opts: ["stay", "to stay", "stayed"], ans: 0, exp: "사역동사 let은 목적격보어로 동사원형 stay를 씁니다." }
+      },
+      {
+        title: "분사", sub: "현재분사(-ing) · 과거분사(p.p.)",
+        desc: "동사가 형용사처럼 명사를 꾸며주거나 보어 역할을 합니다. 능동·진행이면 -ing, 수동·완료면 p.p.를 씁니다.",
+        formula: "능동·진행 → 현재분사(-ing) | 수동·완료 → 과거분사(p.p.) | 한 단어면 앞, 길어지면 뒤에서 수식",
+        table: [["감정 분사", "뜻", "예시"], ["-ing (감정을 일으킴)", "~하게 만드는", "a boring movie, exciting news"], ["-ed (감정을 느낌)", "~한 감정을 느끼는", "I am bored. / excited fans"]],
+        examples: [["명사 수식", "Look at the **crying** baby. / He fixed the **broken** chair.", "우는 아기를 봐. / 그는 부서진 의자를 고쳤다."], ["긴 분사구 후치 수식", "The girl **sitting on the bench** is Mina.", "벤치에 앉아 있는 소녀는 미나다."]],
+        ox: ["The movie was really excited.", "The movie was really exciting."],
+        tip: "사물이라도 감정을 '일으키는' 주체면 -ing(exciting game), 사람이면 보통 -ed(excited)를 씁니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  I was ___ by the surprising news.", opts: ["shocking", "shocked", "shock"], ans: 1, exp: "주어 I가 충격을 '느낀' 것이므로 과거분사 shocked가 알맞습니다." }
+      },
+      {
+        title: "분사구문", sub: "부사절을 분사로 짧게 줄이기",
+        desc: "'접속사 + 주어 + 동사' 부사절을 '동사-ing'로 시작하는 구문으로 간결하게 줄인 표현입니다.",
+        formula: "만드는 순서: ① 접속사 생략 → ② 주절과 같은 주어 생략 → ③ 동사를 -ing로 (Being은 생략 가능)",
+        examples: [["때 (~할 때/하면서)", "**Walking** home, I met Jin.", "집에 걸어가다가 진을 만났다."], ["이유 (~때문에)", "**Feeling** tired, she went to bed early.", "피곤해서 그녀는 일찍 잠자리에 들었다."], ["부정 (Not + -ing)", "**Not knowing** the answer, he kept quiet.", "답을 몰라서 그는 조용히 있었다."]],
+        ox: ["Knowing not what to do, I asked him.", "Not knowing what to do, I asked him."],
+        tip: "분사구문의 부정은 분사 바로 앞에 Not이나 Never를 붙입니다. 수동 관계일 땐 (Being) p.p.로 시작해요.",
+        quiz: { q: "줄이기 전 원래 문장으로 알맞은 것은?  Seeing the police, the thief ran away.", opts: ["When he saw the police", "Because he was seen", "If he sees the police"], ans: 0, exp: "주절 주어(the thief)가 경찰을 '보았을 때'이므로 When he saw the police가 자연스럽습니다." }
+      },
+      {
+        title: "관계대명사 what · 소유격 · 계속적 용법", sub: "what / whose / , which",
+        desc: "선행사를 포함하는 what, 소유 관계를 나타내는 whose, 콤마(,) 뒤에서 보충 설명하는 계속적 용법을 익힙니다.",
+        formula: "what = the thing(s) which (~하는 것) | whose + 명사 | 콤마(,) + who/which (that 불가)",
+        examples: [["관계대명사 what", "**What** I need right now is sleep.", "지금 당장 내게 필요한 것은 잠이다."], ["소유격 whose", "I have a friend **whose dream** is to fly.", "내게는 꿈이 비행인 친구가 있다."], ["계속적 용법 (, which)", "He passed the exam, **which** surprised us.", "그는 시험에 합격했고, 그것은 우리를 놀라게 했다."]],
+        ox: ["He told me a secret, that surprised me.", "He told me a secret, which surprised me."],
+        tip: "what 앞에는 꾸밈을 받을 선행사(명사)가 오지 않고, 콤마(,) 뒤 계속적 용법에서는 that을 쓸 수 없어요.",
+        quiz: { q: "빈칸에 알맞은 것은?  This is ___ I wanted to buy.", opts: ["that", "which", "what"], ans: 2, exp: "앞에 선행사가 없으므로 선행사를 포함한 관계대명사 what이 들어갑니다." }
+      },
+      {
+        title: "관계부사", sub: "where · when · why · how",
+        desc: "'전치사 + 관계대명사' 역할을 하며, 관계대명사와 달리 뒤에는 빠진 성분 없이 완전한 문장이 옵니다.",
+        formula: "장소 where | 시간 when | 이유 why | 방법 the way / how (둘 중 하나만!)",
+        table: [["선행사", "관계부사", "전치사 + 관계대명사"], ["장소 (place)", "where", "in/at/on which"], ["시간 (time/day)", "when", "in/at/on which"], ["이유 (the reason)", "why", "for which"], ["방법 (the way)", "how (동시 사용 불가)", "in which"]],
+        examples: [["장소·시간", "This is the town **where** I grew up.", "이곳은 내가 자란 마을이다."], ["방법 (the way / how)", "This is **how** I study. (= **the way** I study)", "이것이 내가 공부하는 방법이다."]],
+        ox: ["Tell me the way how you solved it.", "Tell me how you solved it. (또는 the way)"],
+        tip: "the way와 how는 절대 나란히 쓰지 않아요! 둘 중 하나만 골라 써야 합니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  I still remember the day ___ we first met.", opts: ["which", "when", "where"], ans: 1, exp: "선행사가 시간(the day)이고 뒤 문장(we first met)이 완전하므로 관계부사 when을 씁니다." }
+      },
+      {
+        title: "가정법 과거 · 과거완료", sub: "사실과 반대되는 가정",
+        desc: "현재 또는 과거의 사실과 반대되는 일을 가정하거나 소망을 말할 때 시제를 한 단계 과거로 밀어 씁니다.",
+        formula: "가정법 과거(현재 반대): If + 주어 + 과거동사(were), 주어 + would/could + 원형",
+        table: [["종류", "가정하는 시점", "공식"], ["가정법 과거", "현재 사실 반대", "If + 과거(were), would + 원형"], ["가정법 과거완료", "과거 사실 반대", "If + had p.p., would have p.p."], ["I wish / as if", "소망 / 마치 ~인 것처럼", "I wish + 과거 / had p.p."]],
+        examples: [["현재 사실 반대", "If I **had** time, I **would help** you.", "지금 시간이 있다면 도울 텐데."], ["과거 사실 반대", "If I **had studied**, I **would have passed**.", "그때 공부했더라면 합격했을 텐데."], ["I wish 가정법", "I wish I **were** taller.", "키가 더 크면 좋을 텐데."]],
+        ox: ["If I was you, I wouldn't do that.", "If I were you, I wouldn't do that."],
+        tip: "가정법 과거에서 be동사는 주어 인칭과 무관하게 were를 쓰는 것이 원칙입니다. (회화에선 was도 쓰임)",
+        quiz: { q: "빈칸에 알맞은 것은?  If I had wings, I ___ fly to you.", opts: ["will", "would", "had"], ans: 1, exp: "If절이 과거동사(had)인 가정법 과거이므로 주절에는 조동사 과거형 would를 씁니다." }
+      },
+      {
+        title: "간접의문문", sub: "의문사 + 주어 + 동사",
+        desc: "의문문이 다른 문장의 일부(목적어·주어 등)로 들어갈 때는 평서문 어순으로 바뀝니다.",
+        formula: "의문사 있음: 의문사 + 주어 + 동사 | 의문사 없음: if / whether + 주어 + 동사",
+        examples: [["의문사 있음", "Do you know **where he lives**?", "그가 어디에 사는지 아니?"], ["의문사 없음", "I wonder **if she is busy**.", "그녀가 바쁜지 궁금하다."], ["think/believe/guess 동사", "**Who** do you think **he is**?", "그가 누구라고 생각하니? (의문사 문두)"]],
+        ox: ["Tell me what is your name.", "Tell me what your name is."],
+        tip: "의문사 자체가 주어일 때는 원래부터 '의문사(주어)+동사' 순서라 그대로 씁니다. (I know who made it.)",
+        quiz: { q: "어법상 올바른 문장은?", opts: ["I don't know where does he live.", "Do you know what time is it?", "Can you tell me where she went?"], ans: 2, exp: "간접의문문은 '의문사 + 주어 + 동사(where she went)' 어순이어야 합니다." }
+      },
+      {
+        title: "시제 일치와 과거완료", sub: "had + p.p. (대과거)",
+        desc: "주절의 시제가 과거일 때 종속절도 과거나 과거완료로 맞추며, 과거보다 더 먼저 일어난 일은 had + p.p.로 씁니다.",
+        formula: "더 먼저 일어난 과거 → had + p.p. | 불변의 진리·현재 습관 → 항상 현재형",
+        examples: [["과거완료 (대과거)", "The train **had already left** when I arrived.", "내가 도착했을 때 기차는 이미 떠난 뒤였다."], ["시제 일치", "He said that he **was** hungry.", "그는 배고프다고 말했다."], ["예외 (불변의 진리)", "She said the earth **is** round.", "그녀는 지구가 둥글다고 말했다."]],
+        ox: ["She taught us that water boiled at 100°C.", "She taught us that water boils at 100°C."],
+        tip: "과학적 사실·격언은 항상 현재형, 역사적 사실(예: 1945년 광복)은 주절과 무관하게 항상 과거형을 씁니다.",
+        quiz: { q: "빈칸에 알맞은 것은?  I lost the watch that my dad ___ me.", opts: ["gives", "had given", "will give"], ans: 1, exp: "시계를 잃어버린(lost) 것보다 아빠가 주신 것이 더 먼저 일어난 일이므로 had given을 씁니다." }
+      },
+      {
+        title: "강조 구문과 so ~ that", sub: "It is ~ that / so ~ that / so that",
+        desc: "문장의 특정 성분을 강조하거나 원인·결과 및 목적을 분명하게 표현하는 구문입니다.",
+        formula: "강조: It is/was [강조어] that ~ | 결과: so + 형/부 + that ~ | 목적: ~ so that + 주어 + can/may",
+        examples: [["It ~ that 강조", "**It was Tom that** broke the cup.", "컵을 깬 사람은 바로 Tom이었다."], ["동사 강조 (do/does/did)", "I **do like** your idea.", "나는 정말 네 아이디어가 좋아."], ["so ~ that (결과)", "It was **so hot that** we stayed inside.", "너무 더워서 우리는 안에 있었다."], ["so that (목적)", "Speak up **so that we can hear** you.", "우리가 들을 수 있게 크게 말해."]],
+        ox: ["It was such hot that we couldn't go out.", "It was so hot that we couldn't go out."],
+        tip: "so + 형용사/부사 + that, such + (a/an) + 형용사 + 명사 + that으로 구별해 쓰세요.",
+        quiz: { q: "강조 구문 빈칸에 알맞은 것은?  It was in Seoul ___ I met him.", opts: ["who", "what", "that"], ans: 2, exp: "It is/was ~ that 강조 구문으로 부사구(in Seoul)를 강조할 때는 that을 씁니다." }
+      }
     ]
   };
 
-  function renderGrade(grade) {
-    document.querySelectorAll('#gradeTabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.grade === grade));
-    $('gradeNum').textContent = grade;
-    $('gradeTitle').textContent = `중학교 ${grade}학년 개념 ${GRAMMAR[grade].length}개`;
-    $('conceptList').innerHTML = GRAMMAR[grade].map(([title, desc, examples, tip]) => `
-      <details class="concept">
-        <summary>${escapeHtml(title)}</summary>
-        <div class="concept-body">
-          <p>${escapeHtml(desc)}</p>
-          ${examples.map(([form, en, ko]) => `<div class="example"><b>${escapeHtml(form)}</b><div>${escapeHtml(en)}</div><small>${escapeHtml(ko)}</small></div>`).join('')}
-          <div class="tip">💡 ${escapeHtml(tip)}</div>
-        </div>
-      </details>`).join('');
+  function formatGrammarHtml(str) {
+    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<mark class="g-hl">$1</mark>');
   }
-  document.querySelectorAll('#gradeTabs .tab-btn').forEach(b => b.addEventListener('click', () => renderGrade(b.dataset.grade)));
+
+  let currentGrade = '1';
+  let grammarAllOpen = false;
+
+  function renderConceptCard(c, idx, gradeTag) {
+    const numStr = String(idx + 1).padStart(2, '0');
+    const tableHtml = c.table ? `<table class="g-table"><thead><tr>${c.table[0].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${c.table.slice(1).map(r => `<tr>${r.map(d => `<td>${escapeHtml(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    const oxHtml = c.ox ? `<div class="g-ox"><div class="g-ox-bad">✕ ${escapeHtml(c.ox[0])}</div><div class="g-ox-good">✓ ${escapeHtml(c.ox[1])}</div></div>` : '';
+    const quizHtml = c.quiz ? `<div class="g-quiz" data-ans="${c.quiz.ans}" data-exp="${escapeHtml(c.quiz.exp)}"><div class="g-quiz-q">확인 문제 · ${escapeHtml(c.quiz.q)}</div><div class="g-quiz-opts">${c.quiz.opts.map((o, i) => `<button type="button" class="g-quiz-opt" data-idx="${i}">${escapeHtml(o)}</button>`).join('')}</div><p class="g-quiz-res hidden-section"></p></div>` : '';
+    return `<details class="concept"${grammarAllOpen ? ' open' : ''}>
+      <summary>
+        <span class="concept-head">
+          <span class="concept-num">${gradeTag ? `중${gradeTag}` : numStr}</span>
+          <span class="concept-title-wrap">
+            <strong>${escapeHtml(c.title)}</strong>
+            <span class="concept-sub">${escapeHtml(c.sub)}</span>
+          </span>
+        </span>
+      </summary>
+      <div class="concept-body">
+        <p>${escapeHtml(c.desc)}</p>
+        <div class="g-formula">${escapeHtml(c.formula)}</div>
+        ${tableHtml}
+        ${c.examples.map(([form, en, ko]) => `<div class="example"><b>${escapeHtml(form)}</b><div>${formatGrammarHtml(en)}</div><small>${escapeHtml(ko)}</small></div>`).join('')}
+        ${oxHtml}
+        <div class="tip">💡 ${escapeHtml(c.tip)}</div>
+        ${quizHtml}
+      </div>
+    </details>`;
+  }
+
+  function renderGrammarList() {
+    const q = ($('grammarSearch')?.value || '').trim().toLowerCase();
+    document.querySelectorAll('#gradeTabs .tab-btn').forEach(b => b.classList.toggle('active', !q && b.dataset.grade === currentGrade));
+    if (q) {
+      const hits = [];
+      ['1', '2', '3'].forEach(g => {
+        GRAMMAR[g].forEach((c, idx) => {
+          const hay = [c.title, c.sub, c.desc, c.formula, c.tip, ...c.examples.flat()].join(' ').toLowerCase();
+          if (hay.includes(q)) hits.push({ c, idx, g });
+        });
+      });
+      $('gradeNum').textContent = '🔍';
+      $('gradeTitle').textContent = `검색 결과 ${hits.length}개`;
+      $('conceptList').innerHTML = hits.length
+        ? hits.map(({ c, idx, g }) => renderConceptCard(c, idx, g)).join('')
+        : '<div class="empty">검색어와 일치하는 문법 개념이 없어요.</div>';
+    } else {
+      $('gradeNum').textContent = currentGrade;
+      $('gradeTitle').textContent = `중학교 ${currentGrade}학년 개념 ${GRAMMAR[currentGrade].length}개`;
+      $('conceptList').innerHTML = GRAMMAR[currentGrade].map((c, idx) => renderConceptCard(c, idx, '')).join('');
+    }
+  }
+
+  $('conceptList').addEventListener('click', e => {
+    const btn = e.target.closest('.g-quiz-opt');
+    if (!btn) return;
+    const box = btn.closest('.g-quiz');
+    const ans = Number(box.dataset.ans);
+    const picked = Number(btn.dataset.idx);
+    box.querySelectorAll('.g-quiz-opt').forEach((b, i) => {
+      b.classList.remove('ok', 'no');
+      if (i === ans) b.classList.add('ok');
+      else if (i === picked) b.classList.add('no');
+    });
+    const res = box.querySelector('.g-quiz-res');
+    res.textContent = (picked === ans ? '정답! ' : '아쉬워요! ') + box.dataset.exp;
+    res.classList.remove('hidden-section');
+  });
+
+  $('grammarSearch').addEventListener('input', renderGrammarList);
+  $('grammarToggleAllBtn').addEventListener('click', () => {
+    grammarAllOpen = !grammarAllOpen;
+    $('grammarToggleAllBtn').textContent = grammarAllOpen ? '모두 접기' : '모두 펼치기';
+    $('conceptList').querySelectorAll('.concept').forEach(d => { d.open = grammarAllOpen; });
+  });
+  document.querySelectorAll('#gradeTabs .tab-btn').forEach(b => b.addEventListener('click', () => {
+    currentGrade = b.dataset.grade;
+    $('grammarSearch').value = '';
+    renderGrammarList();
+  }));
   $('startGrammarModuleBtn').addEventListener('click', () => showView('grammarModuleView'));
-  renderGrade('1');
+  renderGrammarList();
 
   /* ===== 학습 기록 ===== */
   function recordAnswer(id, known) {
