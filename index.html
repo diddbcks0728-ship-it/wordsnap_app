@@ -142,23 +142,26 @@
   .done-icon { color:#fff; width:70px; height:70px; margin:0 auto 14px; font-size:calc(30px * var(--fs)); background:var(--active); }
   .study-footer { display:flex; justify-content:space-between; align-items:center; padding:12px 20px 18px; border-top:1px solid var(--line); font-size:calc(12px * var(--fs)); color:var(--muted); }
 
-  .concept summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:15px 16px; font-weight:800; font-size:calc(15px * var(--fs)); }
-  .concept summary::-webkit-details-marker { display:none; }
-  .concept summary::after { content:"＋"; flex-shrink:0; font-size:calc(16px * var(--fs)); }
-  .concept[open] { background:#fff; }
-  .concept[open] summary::after { content:"－"; }
-  .concept-head { display:flex; align-items:center; gap:10px; min-width:0; }
-  .concept-num { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; flex-shrink:0; background:var(--soft); color:var(--accent); font-size:calc(12px * var(--fs)); font-weight:800; }
-  .concept-title-wrap { min-width:0; }
-  .concept-title-wrap strong { display:block; line-height:1.3; }
-  .concept-sub { display:block; font-size:calc(11.5px * var(--fs)); font-weight:600; color:var(--muted); margin-top:2px; }
-  .concept-body { padding:0 16px 16px; font-size:calc(13.5px * var(--fs)); }
-  .concept-body > p { margin:0 0 12px; line-height:1.6; }
+  /* ===== 영어 개념서 (교과서 챕터 리더) ===== */
   .g-toolbar { display:flex; gap:8px; margin-bottom:12px; }
   .g-toolbar .word-input { flex:1; }
-  .g-toolbar .btn { flex:0 0 auto; padding:9px 13px; font-size:calc(12px * var(--fs)); border-radius:16px; }
-  .g-formula { background:var(--soft); border-left:3.5px solid var(--accent); border-radius:0 14px 14px 0; padding:10px 13px; margin:0 0 12px; font-size:calc(13px * var(--fs)); font-weight:750; color:#2f2678; line-height:1.55; }
-  .g-table { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:calc(12.5px * var(--fs)); border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  .g-book-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @media(max-width:440px) { .g-book-grid { grid-template-columns:1fr; } }
+  .g-chapter-card { display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:14px 15px; border-radius:22px; border:1px solid var(--line); background:rgba(255,255,255,.35); text-align:left; transition:transform 90ms ease-out; }
+  .g-chapter-card:active { transform:scale(.98); }
+  .g-chapter-card.done { border-color:rgba(91,75,234,.4); }
+  .g-ch-top { width:100%; display:flex; justify-content:space-between; align-items:center; gap:6px; }
+  .g-ch-unit { font-size:calc(11px * var(--fs)); font-weight:800; color:var(--accent); background:var(--soft); padding:2px 8px; border-radius:99px; }
+  .g-ch-done { font-size:calc(11px * var(--fs)); font-weight:800; color:#15803d; }
+  .g-chapter-card strong { font-size:calc(14.5px * var(--fs)); line-height:1.3; }
+  .g-chapter-card small { font-size:calc(12px * var(--fs)); color:var(--muted); line-height:1.4; }
+  .g-reader-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px; }
+  .g-reader-hero { padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:14px; }
+  .g-reader-hero h2 { margin:8px 0 6px; font-size:calc(21px * var(--fs)); line-height:1.3; }
+  .g-reader-hero p { margin:0; font-size:calc(13.5px * var(--fs)); color:var(--muted); line-height:1.55; }
+  .g-sec-label { display:block; font-size:calc(11.5px * var(--fs)); font-weight:800; letter-spacing:.4px; color:var(--accent); margin:14px 0 7px; }
+  .g-formula { background:var(--soft); border-left:3.5px solid var(--accent); border-radius:0 14px 14px 0; padding:11px 13px; font-size:calc(13px * var(--fs)); font-weight:750; color:#2f2678; line-height:1.55; }
+  .g-table { width:100%; border-collapse:collapse; font-size:calc(12.5px * var(--fs)); border-radius:14px; overflow:hidden; border:1px solid var(--line); }
   .g-table th, .g-table td { padding:8px 9px; text-align:left; border-bottom:1px solid var(--line); }
   .g-table th { background:var(--soft); color:var(--accent); font-weight:800; }
   .g-table tr:last-child td { border-bottom:0; }
@@ -167,17 +170,18 @@
   .example b { display:inline-block; font-size:calc(11px * var(--fs)); background:var(--soft); color:var(--accent); border-radius:99px; padding:2px 9px; margin-bottom:5px; }
   .example div { font-weight:700; line-height:1.55; }
   .example small { display:block; font-size:calc(12.5px * var(--fs)); color:var(--muted); margin-top:2px; }
-  .g-ox { display:grid; gap:6px; margin:8px 0; padding:10px 12px; border-radius:14px; background:rgba(120,115,160,.07); font-size:calc(12.5px * var(--fs)); }
+  .g-ox { display:grid; gap:6px; padding:10px 12px; border-radius:14px; background:rgba(120,115,160,.07); font-size:calc(12.5px * var(--fs)); }
   .g-ox-bad { color:#c42b35; font-weight:700; }
   .g-ox-good { color:#15803d; font-weight:750; }
   .tip { background:var(--soft); color:#2f2678; border-radius:16px; padding:11px 13px; font-size:calc(12.5px * var(--fs)); margin-top:8px; line-height:1.55; }
-  .g-quiz { margin-top:10px; padding:12px 13px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.5); }
-  .g-quiz-q { font-weight:750; font-size:calc(13px * var(--fs)); margin-bottom:8px; }
+  .g-quiz { margin-top:14px; padding:13px 14px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.5); }
+  .g-quiz-q { font-weight:750; font-size:calc(13.5px * var(--fs)); margin-bottom:9px; }
   .g-quiz-opts { display:flex; flex-wrap:wrap; gap:6px; }
-  .g-quiz-opt { border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:99px; padding:6px 13px; font-size:calc(12.5px * var(--fs)); font-weight:700; }
+  .g-quiz-opt { border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:99px; padding:7px 14px; font-size:calc(12.5px * var(--fs)); font-weight:700; }
   .g-quiz-opt.ok { background:#16a34a; color:#fff; border-color:#16a34a; }
   .g-quiz-opt.no { background:#dc2626; color:#fff; border-color:#dc2626; }
-  .g-quiz-res { margin:8px 0 0; font-size:calc(12px * var(--fs)); color:var(--muted); line-height:1.5; }
+  .g-quiz-res { margin:8px 0 0; font-size:calc(12.5px * var(--fs)); color:var(--muted); line-height:1.5; }
+  .g-pager { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
 
   .streak-hero { color:#fff; text-align:center; padding:24px; border-radius:40px; background:var(--active); }
   .streak-hero strong { display:block; font-size:calc(50px * var(--fs)); line-height:1.25; }
@@ -250,8 +254,8 @@
   :root[data-theme="dark"] .cal-cell.selected:not(.empty-cell) { background:var(--soft); border-color:var(--accent); }
   :root[data-theme="dark"] .meaning, :root[data-theme="dark"] .tip, :root[data-theme="dark"] .g-formula { color:#ddd7ff; }
   :root[data-theme="dark"] .g-ox-bad { color:#ff9aa7; }
-  :root[data-theme="dark"] .g-ox-good { color:#86efac; }
-  :root[data-theme="dark"] .g-quiz { background:rgba(255,255,255,.04); }
+  :root[data-theme="dark"] .g-ox-good, :root[data-theme="dark"] .g-ch-done { color:#86efac; }
+  :root[data-theme="dark"] .g-quiz, :root[data-theme="dark"] .g-chapter-card { background:rgba(255,255,255,.045); }
   :root[data-theme="dark"] .secondary, :root[data-theme="dark"] .outline, :root[data-theme="dark"] .actions .again { background:var(--glass); }
   :root[data-theme="dark"] .save-warning { background:#3b141d; color:#ffb9c2; }
   :root[data-theme="dark"] .status.error { color:#ff9aa7; }
@@ -371,6 +375,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v1.13', '영어 개념서를 목차 + 단원 페이지 넘기기 전자책 형식으로 개편'],
       ['v1.12', '영어 개념서 교과서 스타일 개편(공식·비교표·하이라이트·O/X·확인퀴즈·검색)'],
       ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
       ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
@@ -493,7 +498,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.12</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v1.13</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
@@ -683,21 +688,34 @@
     </div>
   </section>
 
-  <!-- 영어 개념서 모듈 -->
+  <!-- 영어 개념서 모듈 (목차 + 단원 리더) -->
   <section id="grammarModuleView" class="hidden-section">
-    <div class="tab-group" id="gradeTabs">
-      <button class="tab-btn active" data-grade="1">중1</button>
-      <button class="tab-btn" data-grade="2">중2</button>
-      <button class="tab-btn" data-grade="3">중3</button>
-    </div>
-    <div class="panel">
-      <h2 class="section-head"><span class="num" id="gradeNum">1</span> <span id="gradeTitle"></span></h2>
-      <div class="g-toolbar">
-        <input type="search" id="grammarSearch" class="word-input" placeholder="문법 검색 (예: 수동태, to부정사, 가정법)">
-        <button type="button" id="grammarToggleAllBtn" class="btn secondary">모두 펼치기</button>
+    <div id="grammarTocView">
+      <div class="tab-group" id="gradeTabs">
+        <button class="tab-btn active" data-grade="1">중1</button>
+        <button class="tab-btn" data-grade="2">중2</button>
+        <button class="tab-btn" data-grade="3">중3</button>
       </div>
-      <p style="font-size:calc(12px * var(--fs));color:var(--muted);margin:0 0 12px;">단원을 누르면 공식·비교표·확인 문제가 펼쳐져요. 학년별 진도는 교과서마다 다를 수 있어요.</p>
-      <div id="conceptList" class="passage-list"></div>
+      <div class="panel">
+        <h2 class="section-head"><span class="num" id="gradeNum">1</span> <span id="gradeTitle"></span><span id="grammarProgress" class="list-meta">0/10 완료</span></h2>
+        <div class="g-toolbar">
+          <input type="search" id="grammarSearch" class="word-input" placeholder="단원 검색 (예: 수동태, to부정사, 가정법)">
+        </div>
+        <div id="conceptList" class="g-book-grid"></div>
+      </div>
+    </div>
+    <div id="grammarReaderView" class="hidden-section">
+      <div class="panel">
+        <div class="g-reader-bar">
+          <button type="button" id="grammarBackBtn" class="btn secondary" style="padding:8px 14px;font-size:calc(13px * var(--fs))">‹ 목차</button>
+          <span id="grammarPageMeta" class="round-label">중1 · UNIT 01 / 10</span>
+        </div>
+        <div id="grammarPageBody"></div>
+        <div class="g-pager">
+          <button type="button" id="grammarPrevBtn" class="btn secondary">‹ 이전 단원</button>
+          <button type="button" id="grammarNextBtn" class="btn primary">다음 단원 ›</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1985,33 +2003,24 @@
   }
 
   let currentGrade = '1';
-  let grammarAllOpen = false;
+  let openGrammar = null; // { grade, idx }
+  const GRAMMAR_DONE_KEY = 'wordsnap-grammar-done-v1';
+  let grammarDone = new Set(Array.isArray(readJson(GRAMMAR_DONE_KEY)) ? readJson(GRAMMAR_DONE_KEY) : []);
+  function saveGrammarDone() {
+    try { localStorage.setItem(GRAMMAR_DONE_KEY, JSON.stringify([...grammarDone])); } catch (e) {}
+  }
 
-  function renderConceptCard(c, idx, gradeTag) {
+  function renderTocCard(c, idx, grade, showGradeBadge) {
     const numStr = String(idx + 1).padStart(2, '0');
-    const tableHtml = c.table ? `<table class="g-table"><thead><tr>${c.table[0].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${c.table.slice(1).map(r => `<tr>${r.map(d => `<td>${escapeHtml(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
-    const oxHtml = c.ox ? `<div class="g-ox"><div class="g-ox-bad">✕ ${escapeHtml(c.ox[0])}</div><div class="g-ox-good">✓ ${escapeHtml(c.ox[1])}</div></div>` : '';
-    const quizHtml = c.quiz ? `<div class="g-quiz" data-ans="${c.quiz.ans}" data-exp="${escapeHtml(c.quiz.exp)}"><div class="g-quiz-q">확인 문제 · ${escapeHtml(c.quiz.q)}</div><div class="g-quiz-opts">${c.quiz.opts.map((o, i) => `<button type="button" class="g-quiz-opt" data-idx="${i}">${escapeHtml(o)}</button>`).join('')}</div><p class="g-quiz-res hidden-section"></p></div>` : '';
-    return `<details class="concept"${grammarAllOpen ? ' open' : ''}>
-      <summary>
-        <span class="concept-head">
-          <span class="concept-num">${gradeTag ? `중${gradeTag}` : numStr}</span>
-          <span class="concept-title-wrap">
-            <strong>${escapeHtml(c.title)}</strong>
-            <span class="concept-sub">${escapeHtml(c.sub)}</span>
-          </span>
-        </span>
-      </summary>
-      <div class="concept-body">
-        <p>${escapeHtml(c.desc)}</p>
-        <div class="g-formula">${escapeHtml(c.formula)}</div>
-        ${tableHtml}
-        ${c.examples.map(([form, en, ko]) => `<div class="example"><b>${escapeHtml(form)}</b><div>${formatGrammarHtml(en)}</div><small>${escapeHtml(ko)}</small></div>`).join('')}
-        ${oxHtml}
-        <div class="tip">💡 ${escapeHtml(c.tip)}</div>
-        ${quizHtml}
+    const done = grammarDone.has(`${grade}:${idx}`);
+    return `<button type="button" class="g-chapter-card${done ? ' done' : ''}" data-grade="${grade}" data-idx="${idx}">
+      <div class="g-ch-top">
+        <span class="g-ch-unit">${showGradeBadge ? `중${grade} · ` : ''}UNIT ${numStr}</span>
+        ${done ? '<span class="g-ch-done">✓ 완료</span>' : ''}
       </div>
-    </details>`;
+      <strong>${escapeHtml(c.title)}</strong>
+      <small>${escapeHtml(c.sub)}</small>
+    </button>`;
   }
 
   function renderGrammarList() {
@@ -2026,18 +2035,66 @@
         });
       });
       $('gradeNum').textContent = '🔍';
-      $('gradeTitle').textContent = `검색 결과 ${hits.length}개`;
+      $('gradeTitle').textContent = '검색 결과';
+      $('grammarProgress').textContent = `${hits.length}개`;
       $('conceptList').innerHTML = hits.length
-        ? hits.map(({ c, idx, g }) => renderConceptCard(c, idx, g)).join('')
-        : '<div class="empty">검색어와 일치하는 문법 개념이 없어요.</div>';
+        ? hits.map(({ c, idx, g }) => renderTocCard(c, idx, g, true)).join('')
+        : '<div class="empty" style="grid-column:1/-1">검색어와 일치하는 단원이 없어요.</div>';
     } else {
+      const list = GRAMMAR[currentGrade];
+      const doneCount = list.filter((_, i) => grammarDone.has(`${currentGrade}:${i}`)).length;
       $('gradeNum').textContent = currentGrade;
-      $('gradeTitle').textContent = `중학교 ${currentGrade}학년 개념 ${GRAMMAR[currentGrade].length}개`;
-      $('conceptList').innerHTML = GRAMMAR[currentGrade].map((c, idx) => renderConceptCard(c, idx, '')).join('');
+      $('gradeTitle').textContent = `중학교 ${currentGrade}학년 영문법`;
+      $('grammarProgress').textContent = `${doneCount}/${list.length} 완료`;
+      $('conceptList').innerHTML = list.map((c, idx) => renderTocCard(c, idx, currentGrade, false)).join('');
     }
   }
 
+  function openGrammarChapter(grade, idx) {
+    const list = GRAMMAR[grade];
+    if (!list || !list[idx]) return;
+    currentGrade = grade;
+    openGrammar = { grade, idx };
+    const c = list[idx];
+    const numStr = String(idx + 1).padStart(2, '0');
+    $('grammarPageMeta').textContent = `중${grade} · UNIT ${numStr} / ${list.length}`;
+    const tableHtml = c.table ? `<span class="g-sec-label">한눈에 보는 비교표</span><table class="g-table"><thead><tr>${c.table[0].map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${c.table.slice(1).map(r => `<tr>${r.map(d => `<td>${escapeHtml(d)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+    const oxHtml = c.ox ? `<span class="g-sec-label">시험 단골 O / X</span><div class="g-ox"><div class="g-ox-bad">✕ ${escapeHtml(c.ox[0])}</div><div class="g-ox-good">✓ ${escapeHtml(c.ox[1])}</div></div>` : '';
+    const quizHtml = c.quiz ? `<div class="g-quiz" data-ans="${c.quiz.ans}" data-exp="${escapeHtml(c.quiz.exp)}"><div class="g-quiz-q">확인 문제 · ${escapeHtml(c.quiz.q)}</div><div class="g-quiz-opts">${c.quiz.opts.map((o, i) => `<button type="button" class="g-quiz-opt" data-idx="${i}">${escapeHtml(o)}</button>`).join('')}</div><p class="g-quiz-res hidden-section"></p></div>` : '';
+    $('grammarPageBody').innerHTML = `
+      <div class="g-reader-hero">
+        <span class="g-ch-unit">UNIT ${numStr} · ${escapeHtml(c.sub)}</span>
+        <h2>${escapeHtml(c.title)}</h2>
+        <p>${escapeHtml(c.desc)}</p>
+      </div>
+      <span class="g-sec-label">핵심 공식</span>
+      <div class="g-formula">${escapeHtml(c.formula)}</div>
+      ${tableHtml}
+      <span class="g-sec-label">예문 노트</span>
+      ${c.examples.map(([form, en, ko]) => `<div class="example"><b>${escapeHtml(form)}</b><div>${formatGrammarHtml(en)}</div><small>${escapeHtml(ko)}</small></div>`).join('')}
+      ${oxHtml}
+      <div class="tip">💡 ${escapeHtml(c.tip)}</div>
+      ${quizHtml}
+    `;
+    $('grammarPrevBtn').disabled = idx === 0;
+    $('grammarNextBtn').disabled = idx === list.length - 1;
+    $('grammarTocView').classList.add('hidden-section');
+    $('grammarReaderView').classList.remove('hidden-section');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function closeGrammarChapter() {
+    openGrammar = null;
+    $('grammarReaderView').classList.add('hidden-section');
+    $('grammarTocView').classList.remove('hidden-section');
+    renderGrammarList();
+  }
+
   $('conceptList').addEventListener('click', e => {
+    const card = e.target.closest('.g-chapter-card');
+    if (card) openGrammarChapter(card.dataset.grade, Number(card.dataset.idx));
+  });
+  $('grammarPageBody').addEventListener('click', e => {
     const btn = e.target.closest('.g-quiz-opt');
     if (!btn) return;
     const box = btn.closest('.g-quiz');
@@ -2051,20 +2108,21 @@
     const res = box.querySelector('.g-quiz-res');
     res.textContent = (picked === ans ? '정답! ' : '아쉬워요! ') + box.dataset.exp;
     res.classList.remove('hidden-section');
+    if (picked === ans && openGrammar) {
+      grammarDone.add(`${openGrammar.grade}:${openGrammar.idx}`);
+      saveGrammarDone();
+    }
   });
-
+  $('grammarBackBtn').addEventListener('click', closeGrammarChapter);
+  $('grammarPrevBtn').addEventListener('click', () => { if (openGrammar && openGrammar.idx > 0) openGrammarChapter(openGrammar.grade, openGrammar.idx - 1); });
+  $('grammarNextBtn').addEventListener('click', () => { if (openGrammar && openGrammar.idx < GRAMMAR[openGrammar.grade].length - 1) openGrammarChapter(openGrammar.grade, openGrammar.idx + 1); });
   $('grammarSearch').addEventListener('input', renderGrammarList);
-  $('grammarToggleAllBtn').addEventListener('click', () => {
-    grammarAllOpen = !grammarAllOpen;
-    $('grammarToggleAllBtn').textContent = grammarAllOpen ? '모두 접기' : '모두 펼치기';
-    $('conceptList').querySelectorAll('.concept').forEach(d => { d.open = grammarAllOpen; });
-  });
   document.querySelectorAll('#gradeTabs .tab-btn').forEach(b => b.addEventListener('click', () => {
     currentGrade = b.dataset.grade;
     $('grammarSearch').value = '';
     renderGrammarList();
   }));
-  $('startGrammarModuleBtn').addEventListener('click', () => showView('grammarModuleView'));
+  $('startGrammarModuleBtn').addEventListener('click', () => { closeGrammarChapter(); showView('grammarModuleView'); });
   renderGrammarList();
 
   /* ===== 학습 기록 ===== */
