@@ -182,6 +182,19 @@
   .g-quiz-opt.no { background:#dc2626; color:#fff; border-color:#dc2626; }
   .g-quiz-res { margin:8px 0 0; font-size:calc(12.5px * var(--fs)); color:var(--muted); line-height:1.5; }
   .g-pager { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .module-card.wide { grid-column:1 / -1; min-height:96px; flex-direction:row; align-items:center; gap:15px; }
+  .module-card.wide .module-icon { margin-bottom:0; }
+  .module-card.wide .module-title { margin:0 0 2px; }
+  .q-prompt { font-size:calc(17px * var(--fs)); font-weight:800; line-height:1.5; margin:14px 0 16px; white-space:pre-line; }
+  .q-opts { display:grid; gap:9px; }
+  .q-opt { width:100%; text-align:left; padding:13px 15px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.45); font-size:calc(13.5px * var(--fs)); font-weight:700; line-height:1.45; transition:transform 90ms ease-out; }
+  .q-opt:active { transform:scale(.99); }
+  .q-opt.ok { background:#16a34a; color:#fff; border-color:#16a34a; }
+  .q-opt.no { background:#dc2626; color:#fff; border-color:#dc2626; }
+  .q-exp { margin:12px 0 0; padding:11px 13px; border-radius:16px; background:var(--soft); color:#2f2678; font-size:calc(13px * var(--fs)); line-height:1.5; }
+  .q-filter { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .q-filter button { border:1px solid var(--line); border-radius:99px; background:var(--soft); color:var(--ink); padding:7px 14px; font-size:calc(12.5px * var(--fs)); font-weight:700; }
+  .q-filter button[aria-pressed="true"] { background:var(--active); color:#fff; border-color:transparent; }
 
   .streak-hero { color:#fff; text-align:center; padding:24px; border-radius:40px; background:var(--active); }
   .streak-hero strong { display:block; font-size:calc(50px * var(--fs)); line-height:1.25; }
@@ -236,6 +249,7 @@
   #startPassageModuleBtn .module-icon { background:linear-gradient(145deg,#c3a6ff,#8b62e6); }
   #startGrammarModuleBtn .module-icon { background:linear-gradient(145deg,#f3a9dc,#c76ccf); }
   #startStatsModuleBtn .module-icon { background:linear-gradient(145deg,#93cdfa,#5b8fe8); }
+  #startQuizModuleBtn .module-icon { background:linear-gradient(145deg,#ffb88c,#ea5c6f); }
 
   :root[data-theme="dark"] { --ink:#f5f4ff; --muted:#a9a7c4; --accent:#b4a7ff; --soft:rgba(160,140,255,.16); --line:rgba(255,255,255,.11);
     --glass:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
@@ -255,7 +269,9 @@
   :root[data-theme="dark"] .meaning, :root[data-theme="dark"] .tip, :root[data-theme="dark"] .g-formula { color:#ddd7ff; }
   :root[data-theme="dark"] .g-ox-bad { color:#ff9aa7; }
   :root[data-theme="dark"] .g-ox-good, :root[data-theme="dark"] .g-ch-done { color:#86efac; }
-  :root[data-theme="dark"] .g-quiz, :root[data-theme="dark"] .g-chapter-card { background:rgba(255,255,255,.045); }
+  :root[data-theme="dark"] .g-quiz, :root[data-theme="dark"] .g-chapter-card, :root[data-theme="dark"] .q-opt { background:rgba(255,255,255,.045); }
+  :root[data-theme="dark"] .q-exp { color:#ddd7ff; }
+  :root[data-theme="dark"] #startQuizModuleBtn .module-icon { background:linear-gradient(145deg,#f59e72,#c94257); }
   :root[data-theme="dark"] .secondary, :root[data-theme="dark"] .outline, :root[data-theme="dark"] .actions .again { background:var(--glass); }
   :root[data-theme="dark"] .save-warning { background:#3b141d; color:#ffb9c2; }
   :root[data-theme="dark"] .status.error { color:#ff9aa7; }
@@ -375,6 +391,7 @@
     $('apiKeyClear').addEventListener('click', () => { try { localStorage.removeItem(AK); } catch (e) {} akSync(); });
     // 패치 내역 (비밀번호 1129)
     const PATCH_NOTES = [
+      ['v2.0', '퀴즈 모듈 추가(외운 단어·본문·본 개념서 복습 퀴즈 & 영어 상식·넌센스 퀴즈)'],
       ['v1.12', '영어 개념서 목차·단원 리더 개편(공식·비교표·하이라이트·O/X·확인퀴즈·검색)'],
       ['v1.11', '단어 추출 시 없는 단어 생성·중복 반복 버그 수정 및 인식 정확도 개선'],
       ['v1.10', '버튼 누를 때 흐려짐(opacity) 효과 제거'],
@@ -497,7 +514,7 @@
       <p class="status" id="installHelp" aria-live="polite"></p>
     </div>
     <div class="setting" style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px">
-      <span class="status" id="appVersion" style="margin:0">WordSnap v1.12</span>
+      <span class="status" id="appVersion" style="margin:0">WordSnap v2.0</span>
       <button type="button" id="changelogOpenBtn" style="padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--ink);font-size:calc(12.5px * var(--fs));font-weight:700;line-height:1.2;white-space:nowrap;flex-shrink:0">패치 내역</button>
     </div>
   </dialog>
@@ -544,6 +561,13 @@
         <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg></span>
         <span class="module-title">학습 기록</span>
         <span class="module-desc">스탬프와 암기 현황</span>
+      </button>
+      <button type="button" class="module-card wide" id="startQuizModuleBtn">
+        <span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7M12 17.2h.01"/></svg></span>
+        <div>
+          <span class="module-title">퀴즈</span>
+          <span class="module-desc">복습 문제 &amp; 영어 상식·넌센스</span>
+        </div>
       </button>
     </div>
   </section>
@@ -740,6 +764,65 @@
       <p id="stampSummary" style="font-size:calc(13px * var(--fs));color:var(--muted);text-align:center;margin:14px 0 0;"></p>
     </div>
     <p style="font-size:calc(12px * var(--fs));color:var(--muted);padding:0 4px;">퀴즈에서 카드를 한 장이라도 답하면 그날 스탬프가 찍혀요. "외웠어요"를 누른 항목을 세고, 본문은 모든 문장을 외우면 1개예요. "다시 보기"를 누르거나 완전히 삭제한 항목은 빠져요.</p>
+  </section>
+
+  <!-- 퀴즈 모듈 -->
+  <section id="quizModuleView" class="hidden-section">
+    <div id="quizMenuArea">
+      <div class="tab-group">
+        <button type="button" class="tab-btn active" id="quizTabReviewBtn">내 학습 퀴즈</button>
+        <button type="button" class="tab-btn" id="quizTabFunBtn">상식 &amp; 넌센스</button>
+      </div>
+
+      <div id="quizReviewTab" class="panel">
+        <h2 class="section-head" style="margin-bottom:8px">내 학습 복습 퀴즈</h2>
+        <p id="quizReviewSummary" style="font-size:calc(13px * var(--fs));color:var(--muted);margin:0 0 14px"></p>
+        <div class="q-filter" id="quizReviewFilter">
+          <button type="button" data-filter="all" aria-pressed="true">전체 섞기</button>
+          <button type="button" data-filter="word" aria-pressed="false">외운 단어</button>
+          <button type="button" data-filter="passage" aria-pressed="false">외운 본문</button>
+          <button type="button" data-filter="grammar" aria-pressed="false">본 개념서</button>
+        </div>
+        <button type="button" id="startReviewQuizBtn" class="btn primary full">복습 퀴즈 시작</button>
+        <p id="quizReviewEmpty" class="status hidden-section" style="margin-top:12px">아직 풀 수 있는 항목이 없어요. 단어·본문에서 "외웠어요"를 누르거나 영어 개념서 단원을 열어 본 뒤 다시 와 주세요.</p>
+      </div>
+
+      <div id="quizFunTab" class="panel hidden-section">
+        <h2 class="section-head" style="margin-bottom:8px">영어 상식 · 넌센스 퀴즈</h2>
+        <p style="font-size:calc(13px * var(--fs));color:var(--muted);margin:0 0 14px">흥미로운 영어 어원·상식과 재치 있는 영어 말장난 퀴즈를 풀어보세요.</p>
+        <div class="q-filter" id="quizFunFilter">
+          <button type="button" data-filter="all" aria-pressed="true">전체 (상식+넌센스)</button>
+          <button type="button" data-filter="trivia" aria-pressed="false">영어 상식</button>
+          <button type="button" data-filter="nonsense" aria-pressed="false">영어 넌센스</button>
+        </div>
+        <button type="button" id="startFunQuizBtn" class="btn primary full">상식·넌센스 퀴즈 시작</button>
+      </div>
+    </div>
+
+    <div id="quizPlayArea" class="panel hidden-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span id="qCat" class="round-label">퀴즈</span>
+        <span style="font-size:calc(12.5px * var(--fs));color:var(--muted);font-weight:700"><span id="qCounter">1 / 10</span> · <span id="qScore">정답 0</span></span>
+      </div>
+      <div class="study-progress" style="margin:0 0 6px"><div id="qProgress" style="width:0%"></div></div>
+      <div id="qPrompt" class="q-prompt"></div>
+      <div id="qOptions" class="q-opts"></div>
+      <div id="qExp" class="q-exp hidden-section"></div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" id="qExitBtn" class="btn secondary">메뉴로</button>
+        <button type="button" id="qNextBtn" class="btn primary hidden-section">다음 문제 ›</button>
+      </div>
+    </div>
+
+    <div id="quizDoneArea" class="panel done hidden-section">
+      <div class="done-icon">✓</div>
+      <h2 id="qResultScore">10문제 중 8개 정답!</h2>
+      <p id="qResultMsg" style="color:var(--muted);font-size:calc(14px * var(--fs));margin:6px 0 20px"></p>
+      <div class="row">
+        <button type="button" id="qBackMenuBtn" class="btn secondary">퀴즈 메뉴</button>
+        <button type="button" id="qRetryBtn" class="btn primary">다시 풀기</button>
+      </div>
+    </div>
   </section>
 
   <!-- 3. 플래시카드 암기/테스트 화면 -->
@@ -981,7 +1064,7 @@
 
   /* 네비게이션 제어 */
   function showView(viewId) {
-    ['homeView', 'vocabModuleView', 'passageModuleView', 'grammarModuleView', 'statsModuleView', 'studyView'].forEach(id => $(id).classList.add('hidden-section'));
+    ['homeView', 'vocabModuleView', 'passageModuleView', 'grammarModuleView', 'statsModuleView', 'quizModuleView', 'studyView'].forEach(id => $(id).classList.add('hidden-section'));
     $(viewId).classList.remove('hidden-section');
     if(viewId === 'homeView') $('headerHomeBtn').classList.add('hidden-section');
     else $('headerHomeBtn').classList.remove('hidden-section');
@@ -2004,9 +2087,14 @@
   let currentGrade = '1';
   let openGrammar = null; // { grade, idx }
   const GRAMMAR_DONE_KEY = 'wordsnap-grammar-done-v1';
+  const GRAMMAR_VIEWED_KEY = 'wordsnap-grammar-viewed-v1';
   let grammarDone = new Set(Array.isArray(readJson(GRAMMAR_DONE_KEY)) ? readJson(GRAMMAR_DONE_KEY) : []);
+  let grammarViewed = new Set([...grammarDone, ...(Array.isArray(readJson(GRAMMAR_VIEWED_KEY)) ? readJson(GRAMMAR_VIEWED_KEY) : [])]);
   function saveGrammarDone() {
     try { localStorage.setItem(GRAMMAR_DONE_KEY, JSON.stringify([...grammarDone])); } catch (e) {}
+  }
+  function saveGrammarViewed() {
+    try { localStorage.setItem(GRAMMAR_VIEWED_KEY, JSON.stringify([...grammarViewed])); } catch (e) {}
   }
 
   function renderTocCard(c, idx, grade, showGradeBadge) {
@@ -2053,6 +2141,8 @@
     if (!list || !list[idx]) return;
     currentGrade = grade;
     openGrammar = { grade, idx };
+    grammarViewed.add(`${grade}:${idx}`);
+    saveGrammarViewed();
     const c = list[idx];
     const numStr = String(idx + 1).padStart(2, '0');
     $('grammarPageMeta').textContent = `중${grade} · UNIT ${numStr} / ${list.length}`;
@@ -2210,6 +2300,229 @@
       $('backupStatus').textContent = '이 앱의 백업 파일이 아니에요.';
     }
   });
+
+  /* ===== 퀴즈 모듈 ===== */
+  const FUN_QUIZZES = [
+    { type: 'trivia', q: "전 세계에서 쓰이는 'OK'의 원래 유래는?", opts: ["19세기 미국 신문의 일부러 틀린 줄임말(Oll Korrect)", "영국 왕실 문서의 승인 도장(Official King)", "고대 그리스어 '좋다'를 뜻하는 Oka", "최초의 전화기 버튼 이름"], ans: 0, exp: "1839년 미국 신문에서 'All Correct'를 장난삼아 'Oll Korrect'로 줄여 쓰던 유행이 살아남았습니다." },
+    { type: 'trivia', q: "월급을 뜻하는 'Salary'는 어떤 식재료에서 유래했을까요?", opts: ["밀가루", "소금(Salt)", "올리브유", "후추"], ans: 1, exp: "고대 로마에서 병사들에게 소금을 살 수 있는 수당(salarium)을 주던 것에서 유래했습니다." },
+    { type: 'trivia', q: "'Bluetooth(블루투스)'라는 이름의 유래는?", opts: ["푸른 빛을 내는 LED 부품", "10세기 바이킹 왕의 별명", "발명가가 좋아하던 파란 사탕", "바다 밑 광케이블 프로젝트"], ans: 1, exp: "스칸디나비아를 통일한 덴마크 왕 하랄드 '블루투스'(푸른 이빨)처럼 기기들을 하나로 잇는다는 뜻입니다." },
+    { type: 'trivia', q: "연극·공연 직전에 하는 'Break a leg!'의 실제 뜻은?", opts: ["조심하지 않으면 다친다", "다리를 쭉 뻗고 쉬어라", "공연 잘해! (행운을 빌어)", "무대에서 내려와라"], ans: 2, exp: "반대로 말해야 행운이 온다는 연극계 징크스에서 나온 응원 표현입니다." },
+    { type: 'trivia', q: "원어민에게 응원할 때 'Fighting!' 대신 자연스러운 표현은?", opts: ["You got this!", "Do fighting!", "Power up!", "Battle on!"], ans: 0, exp: "원어민에게 Fighting!은 '싸우자'로 들릴 수 있어 You got this! 또는 Good luck!을 씁니다." },
+    { type: 'trivia', q: "'Quarantine(격리)'의 어원이 된 숫자는?", opts: ["7일", "14일", "40일", "100일"], ans: 2, exp: "중세 베네치아에서 흑사병을 막기 위해 배를 40일(quaranta giorni) 동안 정박시킨 데서 왔습니다." },
+    { type: 'trivia', q: "영어 글 전체에서 가장 많이 쓰이는 알파벳 1위는?", opts: ["A", "E", "S", "T"], ans: 1, exp: "알파벳 E가 영어 텍스트에서 가장 높은 빈도로 등장합니다." },
+    { type: 'trivia', q: "단어 'Queue(줄)'에서 실제로 발음되는 글자는?", opts: ["맨 앞 Q 하나만", "뒤의 ueue만", "Q와 마지막 e", "모두 다른 소리로 발음"], ans: 0, exp: "Queue는 맨 앞의 Q(/kjuː/)만 소리 나고 뒤의 ueue는 전부 묵음입니다." },
+    { type: 'trivia', q: "'Sandwich(샌드위치)'의 원래 유래는?", opts: ["모래(Sand) 위에서 먹던 빵", "영국 샌드위치 백작의 이름", "두 마을을 잇는 다리 이름", "선원들의 비상식량 약자"], ans: 1, exp: "18세기 샌드위치 백작이 카드 게임 중 자리를 뜨지 않으려고 빵 사이에 고기를 끼워 먹은 데서 유래했습니다." },
+    { type: 'trivia', q: "'Deadline(마감일)'이 원래 뜻하던 것은?", opts: ["신문 인쇄 잉크가 마르는 선", "교도소·수용소의 사살 금지선", "배가 항구에 닿는 한계선", "달리기 결승선"], ans: 1, exp: "남북전쟁 당시 포로수용소에서 넘으면 총을 쏘는 '죽음의 선'에서 마감 기한이란 뜻이 나왔습니다." },
+    { type: 'nonsense', q: "What has keys, but can't open any locks?\n(열쇠는 많은데 자물쇠는 하나도 못 여는 것은?)", opts: ["A piano (피아노)", "A wallet (지갑)", "A phone (휴대폰)", "A safe (금고)"], ans: 0, exp: "피아노 건반도 영어로 key(keys)라고 부르기 때문이에요!" },
+    { type: 'nonsense', q: "Which letter of the alphabet has the most water?\n(알파벳 중 물이 가장 많은 글자는?)", opts: ["O", "W", "C", "R"], ans: 2, exp: "C는 바다를 뜻하는 'Sea'와 발음이 같기 때문입니다!" },
+    { type: 'nonsense', q: "Why is 6 afraid of 7?\n(왜 숫자 6은 7을 무서워할까요?)", opts: ["7이 더 커서", "Because 7 8(ate) 9!", "7이 홀수라서", "7 뒤에 0이 붙어서"], ans: 1, exp: "7, 8, 9를 읽으면 'Seven ate(8) nine(7이 9를 잡아먹었다)'과 발음이 같기 때문이에요!" },
+    { type: 'nonsense', q: "What is at the end of a rainbow?\n(무지개의 끝에 있는 것은 무엇일까요?)", opts: ["Gold (황금)", "Cloud (구름)", "The letter W (알파벳 W)", "Rain (비)"], ans: 2, exp: "'rainbow'라는 단어의 맨 끝 글자가 'w'이기 때문이에요!" },
+    { type: 'nonsense', q: "What month of the year has 28 days?\n(1년 중 28일이 들어있는 달은 몇 월일까요?)", opts: ["2월만", "2월과 4월", "윤년인 달만", "All 12 months (모든 달)"], ans: 3, exp: "모든 달에는 최소 28일이 들어있으니까 12달 전부 정답입니다!" },
+    { type: 'nonsense', q: "What has hands, but cannot clap?\n(손은 있는데 박수를 칠 수 없는 것은?)", opts: ["A clock (시계)", "A glove (장갑)", "A statue (동상)", "A tree (나무)"], ans: 0, exp: "시계의 시침·분침을 영어로 hands(clock hands)라고 부릅니다!" },
+    { type: 'nonsense', q: "What gets wetter the more it dries?\n(무언가를 말릴수록 자기는 더 젖어가는 것은?)", opts: ["A sponge (스펀지)", "A towel (수건)", "The sun (태양)", "An umbrella (우산)"], ans: 1, exp: "수건(towel)은 물기를 닦아 말릴수록(dry) 자기가 젖으니까요!" },
+    { type: 'nonsense', q: "What kind of tree can you carry in your hand?\n(손 안에 들고 다닐 수 있는 나무는?)", opts: ["A pine (소나무)", "A palm (야자수/손바닥)", "An oak (참나무)", "A maple (단풍나무)"], ans: 1, exp: "'palm'에는 '야자수'와 '손바닥' 두 가지 뜻이 모두 들어있어요!" },
+    { type: 'nonsense', q: "What has one eye, but cannot see?\n(눈이 하나 있는데 볼 수 없는 것은?)", opts: ["A needle (바늘)", "A camera (카메라)", "A potato (감자)", "A storm (폭풍)"], ans: 0, exp: "바늘귀를 영어로 'the eye of a needle'이라고 부릅니다!" },
+    { type: 'nonsense', q: "Why did the student eat his homework?\n(학생이 왜 자기 숙제를 먹었을까요?)", opts: ["배가 너무 고파서", "종이가 달콤해서", "선생님이 'a piece of cake'라고 해서", "강아지인 척하려고"], ans: 2, exp: "선생님이 숙제가 'a piece of cake(식은 죽 먹기 = 아주 쉽다)'라고 말해서 진짜 케이크인 줄 알았대요!" }
+  ];
+
+  const FALLBACK_WORD_MEANINGS = ['포기하다', '유지하다', '제공하다', '발견하다', '결심하다', '설명하다', '경험하다', '연결하다'];
+  const FALLBACK_SENTENCE_KO = ['우리는 매일 새로운 것을 배운다.', '그 계획은 생각보다 훨씬 간단했다.', '비가 와서 우리는 집에 머물렀다.', '그는 친구에게 진심을 전했다.'];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let quizReviewFilter = 'all';
+  let quizFunFilter = 'all';
+  let activeQuizMode = 'review';
+  let quizQuestions = [];
+  let quizIdx = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  function getReviewCounts() {
+    const kw = new Set(stats.knownWords);
+    const ks = new Set(stats.knownSentences);
+    const knownWordsList = words.filter(w => kw.has(w.id) && w.english.trim() && w.meaning.trim());
+    const knownSentList = passages.flatMap(p => p.sentences.map(s => ({ ...s, title: p.title }))).filter(s => ks.has(s.id) && s.english.trim() && s.korean.trim());
+    const viewedGrammarList = [...grammarViewed].map(k => {
+      const [g, idx] = k.split(':');
+      const c = GRAMMAR[g]?.[Number(idx)];
+      return c && c.quiz ? { c, g } : null;
+    }).filter(Boolean);
+    return { knownWordsList, knownSentList, viewedGrammarList };
+  }
+
+  function refreshQuizMenu() {
+    const { knownWordsList, knownSentList, viewedGrammarList } = getReviewCounts();
+    $('quizReviewSummary').textContent = `외운 단어 ${knownWordsList.length}개 · 외운 문장 ${knownSentList.length}개 · 본 개념서 ${viewedGrammarList.length}단원`;
+    const countFor = quizReviewFilter === 'word' ? knownWordsList.length
+      : quizReviewFilter === 'passage' ? knownSentList.length
+      : quizReviewFilter === 'grammar' ? viewedGrammarList.length
+      : knownWordsList.length + knownSentList.length + viewedGrammarList.length;
+    $('startReviewQuizBtn').disabled = countFor === 0;
+    $('quizReviewEmpty').classList.toggle('hidden-section', countFor > 0);
+  }
+
+  function buildReviewQuestions() {
+    const { knownWordsList, knownSentList, viewedGrammarList } = getReviewCounts();
+    const allWordMeanings = [...new Set([...words.map(w => w.meaning.trim()).filter(Boolean), ...FALLBACK_WORD_MEANINGS])];
+    const allSentKos = [...new Set([...passages.flatMap(p => p.sentences.map(s => s.korean.trim())).filter(Boolean), ...FALLBACK_SENTENCE_KO])];
+    const pool = [];
+
+    if (quizReviewFilter === 'all' || quizReviewFilter === 'word') {
+      knownWordsList.forEach(w => {
+        const wrong = shuffle(allWordMeanings.filter(m => m !== w.meaning.trim())).slice(0, 3);
+        const opts = shuffle([w.meaning.trim(), ...wrong]);
+        pool.push({
+          cat: '단어 복습',
+          q: `다음 영어 단어의 뜻으로 알맞은 것은?\n${w.english.trim()}`,
+          opts,
+          ans: opts.indexOf(w.meaning.trim()),
+          exp: `${w.english.trim()} = ${w.meaning.trim()}`
+        });
+      });
+    }
+    if (quizReviewFilter === 'all' || quizReviewFilter === 'passage') {
+      knownSentList.forEach(s => {
+        const wrong = shuffle(allSentKos.filter(k => k !== s.korean.trim())).slice(0, 3);
+        const opts = shuffle([s.korean.trim(), ...wrong]);
+        pool.push({
+          cat: '본문 복습',
+          q: `다음 문장의 해석으로 알맞은 것은?\n${s.english.trim()}`,
+          opts,
+          ans: opts.indexOf(s.korean.trim()),
+          exp: `${s.title}: ${s.korean.trim()}`
+        });
+      });
+    }
+    if (quizReviewFilter === 'all' || quizReviewFilter === 'grammar') {
+      viewedGrammarList.forEach(({ c, g }) => {
+        pool.push({
+          cat: `개념서 · 중${g} ${c.title}`,
+          q: c.quiz.q,
+          opts: c.quiz.opts,
+          ans: c.quiz.ans,
+          exp: c.quiz.exp
+        });
+      });
+    }
+    return shuffle(pool).slice(0, 10);
+  }
+
+  function startQuizRunner(questions, mode) {
+    if (!questions.length) return;
+    activeQuizMode = mode;
+    quizQuestions = questions;
+    quizIdx = 0;
+    quizScore = 0;
+    $('quizMenuArea').classList.add('hidden-section');
+    $('quizDoneArea').classList.add('hidden-section');
+    $('quizPlayArea').classList.remove('hidden-section');
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const item = quizQuestions[quizIdx];
+    quizAnswered = false;
+    $('qCat').textContent = item.cat;
+    $('qCounter').textContent = `${quizIdx + 1} / ${quizQuestions.length}`;
+    $('qScore').textContent = `정답 ${quizScore}`;
+    $('qProgress').style.width = `${(quizIdx / quizQuestions.length) * 100}%`;
+    $('qPrompt').textContent = item.q;
+    $('qExp').classList.add('hidden-section');
+    $('qNextBtn').classList.add('hidden-section');
+    $('qNextBtn').textContent = quizIdx === quizQuestions.length - 1 ? '결과 보기' : '다음 문제 ›';
+    $('qOptions').innerHTML = item.opts.map((o, i) =>
+      `<button type="button" class="q-opt" data-idx="${i}">${escapeHtml(o)}</button>`
+    ).join('');
+  }
+
+  $('qOptions').addEventListener('click', e => {
+    const btn = e.target.closest('.q-opt');
+    if (!btn || quizAnswered) return;
+    quizAnswered = true;
+    const item = quizQuestions[quizIdx];
+    const picked = Number(btn.dataset.idx);
+    if (picked === item.ans) quizScore++;
+    $('qScore').textContent = `정답 ${quizScore}`;
+    $('qOptions').querySelectorAll('.q-opt').forEach((b, i) => {
+      if (i === item.ans) b.classList.add('ok');
+      else if (i === picked) b.classList.add('no');
+    });
+    $('qExp').textContent = (picked === item.ans ? '정답! ' : '아쉬워요! ') + item.exp;
+    $('qExp').classList.remove('hidden-section');
+    $('qNextBtn').classList.remove('hidden-section');
+  });
+
+  $('qNextBtn').addEventListener('click', () => {
+    quizIdx++;
+    if (quizIdx < quizQuestions.length) {
+      renderQuizQuestion();
+    } else {
+      $('qProgress').style.width = '100%';
+      $('quizPlayArea').classList.add('hidden-section');
+      $('quizDoneArea').classList.remove('hidden-section');
+      const total = quizQuestions.length;
+      $('qResultScore').textContent = `${total}문제 중 ${quizScore}개 정답!`;
+      $('qResultMsg').textContent = quizScore === total ? '완벽해요! 모두 맞혔습니다.'
+        : quizScore >= Math.ceil(total * 0.7) ? '잘했어요! 기억이 탄탄하네요.'
+        : '틀린 문제 해설을 떠올리며 한 번 더 도전해 보세요.';
+    }
+  });
+
+  function showQuizMenu() {
+    $('quizPlayArea').classList.add('hidden-section');
+    $('quizDoneArea').classList.add('hidden-section');
+    $('quizMenuArea').classList.remove('hidden-section');
+    refreshQuizMenu();
+  }
+
+  $('quizTabReviewBtn').addEventListener('click', () => {
+    $('quizTabReviewBtn').classList.add('active');
+    $('quizTabFunBtn').classList.remove('active');
+    $('quizReviewTab').classList.remove('hidden-section');
+    $('quizFunTab').classList.add('hidden-section');
+    refreshQuizMenu();
+  });
+  $('quizTabFunBtn').addEventListener('click', () => {
+    $('quizTabFunBtn').classList.add('active');
+    $('quizTabReviewBtn').classList.remove('active');
+    $('quizFunTab').classList.remove('hidden-section');
+    $('quizReviewTab').classList.add('hidden-section');
+  });
+  $('quizReviewFilter').addEventListener('click', e => {
+    const b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    quizReviewFilter = b.dataset.filter;
+    $('quizReviewFilter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    refreshQuizMenu();
+  });
+  $('quizFunFilter').addEventListener('click', e => {
+    const b = e.target.closest('button[data-filter]');
+    if (!b) return;
+    quizFunFilter = b.dataset.filter;
+    $('quizFunFilter').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  $('startReviewQuizBtn').addEventListener('click', () => startQuizRunner(buildReviewQuestions(), 'review'));
+  $('startFunQuizBtn').addEventListener('click', () => {
+    const list = FUN_QUIZZES
+      .filter(x => quizFunFilter === 'all' || x.type === quizFunFilter)
+      .map(x => ({ cat: x.type === 'trivia' ? '영어 상식' : '영어 넌센스', q: x.q, opts: x.opts, ans: x.ans, exp: x.exp }));
+    startQuizRunner(shuffle(list).slice(0, 10), 'fun');
+  });
+  $('qExitBtn').addEventListener('click', showQuizMenu);
+  $('qBackMenuBtn').addEventListener('click', showQuizMenu);
+  $('qRetryBtn').addEventListener('click', () => {
+    if (activeQuizMode === 'review') startQuizRunner(buildReviewQuestions(), 'review');
+    else $('startFunQuizBtn').click();
+  });
+  $('startQuizModuleBtn').addEventListener('click', () => { showQuizMenu(); showView('quizModuleView'); });
 
   loadData();
 })();
